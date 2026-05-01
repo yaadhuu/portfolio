@@ -1,48 +1,44 @@
 "use client";
 
 import { motion } from "framer-motion";
-import TechTag from "@/components/ui/TechTag";
 import { SKILLS } from "@/lib/data";
 
-const categories = [
-  { id: "frontend", label: "Frontend" },
-  { id: "backend", label: "Backend & Cloud" },
-  { id: "languages", label: "Languages" },
-  { id: "ai", label: "AI / ML" },
-];
-
 export default function Stack() {
+  const allSkills = [...SKILLS.frontend, ...SKILLS.backend, ...SKILLS.languages, ...SKILLS.ai];
+
   return (
-    <section id="stack" className="py-24 px-6 md:px-12 max-w-5xl mx-auto">
+    <section id="stack" className="py-24 px-6 md:px-12 lg:px-20 max-w-5xl mx-auto w-full">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="mb-16"
       >
-        <h2 className="font-mono text-xl text-accent-secondary">&lt; Tech Stack /&gt;</h2>
+        <span className="font-space text-[11px] uppercase tracking-[0.3em] text-white/30 mb-4 block">
+          Arsenal
+        </span>
+        <h2 className="font-syne text-[clamp(2.5rem,6vw,5rem)] font-extrabold text-white tracking-[-0.03em] leading-[0.85]">
+          Stack.
+        </h2>
       </motion.div>
 
-      <div className="space-y-12">
-        {categories.map((category, catIndex) => (
-          <div key={category.id} className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-8 border-b border-border pb-12 last:border-0">
-            <h3 className="text-text-muted font-medium">{category.label}</h3>
-            <div className="md:col-span-3 flex flex-wrap gap-3">
-              {SKILLS[category.id as keyof typeof SKILLS].map((skill, index) => (
-                <motion.div
-                  key={skill}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ delay: catIndex * 0.1 + index * 0.04 }}
-                >
-                  <TechTag name={skill} />
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-50px" }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        className="max-w-3xl"
+      >
+        <p className="font-space text-base md:text-lg leading-loose text-white/40">
+          {allSkills.map((skill, index) => (
+            <span key={skill}>
+              <span className="text-white hover:text-white/80 transition-colors cursor-default">{skill}</span>
+              {index !== allSkills.length - 1 && <span className="mx-3 text-white/20">•</span>}
+            </span>
+          ))}
+        </p>
+      </motion.div>
     </section>
   );
 }
