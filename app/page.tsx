@@ -8,7 +8,7 @@ import Noise from "@/components/ui/Noise";
 
 export default function Home() {
   return (
-    <main className="relative bg-black min-h-screen selection:bg-white selection:text-black">
+    <main className="relative bg-black min-h-screen overflow-x-hidden selection:bg-white selection:text-black">
       <Noise />
       
       <div className="relative">

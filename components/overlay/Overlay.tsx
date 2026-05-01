@@ -18,7 +18,7 @@ export default function Overlay() {
           </span>
         </div>
 
-        <h1 className="font-syne font-extrabold text-[clamp(3.5rem,8vw,7rem)] tracking-tight text-white leading-[0.9] mb-6">
+        <h1 className="font-syne font-extrabold text-[clamp(2.5rem,10vw,7rem)] tracking-tight text-white leading-[0.9] mb-6">
           Architecting <br />
           <span className="text-white/40 italic">Intelligence.</span>
         </h1>

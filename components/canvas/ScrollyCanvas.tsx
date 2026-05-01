@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useCallback } from "react";
 import { useScroll, motion, useTransform, useSpring } from "framer-motion";
 import { useImagePreloader } from "@/hooks/useImagePreloader";
