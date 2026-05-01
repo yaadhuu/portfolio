@@ -1,19 +1,37 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 export function useImagePreloader(frameCount: number, getFrameUrl: (index: number) => string) {
   const [loaded, setLoaded] = useState(false);
   const [progress, setProgress] = useState(0);
+  const imagesRef = useRef<HTMLImageElement[]>([]);
 
   useEffect(() => {
     let loadedCount = 0;
     const images: HTMLImageElement[] = [];
 
     const loadImages = async () => {
-      // Load in batches to avoid ERR_INSUFFICIENT_RESOURCES
-      const BATCH_SIZE = 10;
-      for (let i = 0; i < frameCount; i += BATCH_SIZE) {
+      // Load first frame immediately to unblock UI
+      await new Promise<void>((resolve) => {
+        const firstImg = new Image();
+        firstImg.src = getFrameUrl(0);
+        firstImg.onload = () => {
+          images[0] = firstImg;
+          loadedCount++;
+          setProgress(loadedCount / frameCount);
+          setLoaded(true); // Unblock UI!
+          resolve();
+        };
+        firstImg.onerror = () => {
+          setLoaded(true); // Unblock even on error
+          resolve();
+        };
+      });
+
+      // Load remaining in background
+      const BATCH_SIZE = 6;
+      for (let i = 1; i < frameCount; i += BATCH_SIZE) {
         const batchPromises = [];
         for (let j = 0; j < BATCH_SIZE && i + j < frameCount; j++) {
           const index = i + j;
@@ -30,25 +48,26 @@ export function useImagePreloader(frameCount: number, getFrameUrl: (index: numbe
 
               img.onload = onComplete;
               img.onerror = onComplete;
-              images.push(img);
+              images[index] = img;
             })
           );
         }
         await Promise.all(batchPromises);
       }
-      setLoaded(true);
+      imagesRef.current = images;
     };
 
     loadImages();
 
     return () => {
-      // Cleanup if needed
       images.forEach((img) => {
-        img.onload = null;
-        img.onerror = null;
+        if (img) {
+          img.onload = null;
+          img.onerror = null;
+        }
       });
     };
   }, [frameCount, getFrameUrl]);
 
-  return { loaded, progress };
+  return { loaded, progress, imagesRef };
 }
