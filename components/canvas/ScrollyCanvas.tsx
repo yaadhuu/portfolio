@@ -12,10 +12,11 @@
 */
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import { useScroll, useTransform, useMotionValueEvent, useSpring } from "framer-motion";
+import { useScroll, useTransform, useMotionValueEvent } from "framer-motion";
 import Overlay from "@/components/overlay/Overlay";
 
-const FRAME_COUNT = 144;
+const FRAME_COUNT = 100;
+const WINDOW_SIZE = 10;
 
 type Breakpoint = "mobile" | "tablet" | "desktop";
 
@@ -35,7 +36,7 @@ export default function ScrollyCanvas() {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imagesRef = useRef<Record<number, HTMLImageElement>>({});
-  
+
   const [loaded, setLoaded] = useState(false);
   const [currentBp, setCurrentBp] = useState<Breakpoint>("desktop");
   const currentFrameRef = useRef(0);
@@ -45,15 +46,8 @@ export default function ScrollyCanvas() {
     offset: ["start start", "end end"],
   });
 
-  // Apply spring smoothing for buttery fluid scroll scrubbing
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.0001,
-  });
-
-  // Map smooth progress to frame index 0-(FRAME_COUNT-1)
-  const frameIndex = useTransform(smoothProgress, [0, 1], [0, FRAME_COUNT - 1]);
+  // Map scroll progress 0-1 to frame index 0-(FRAME_COUNT-1)
+  const frameIndex = useTransform(scrollYProgress, [0, 1], [0, FRAME_COUNT - 1]);
 
   const drawImage = useCallback((index: number, bp: Breakpoint) => {
     const canvas = canvasRef.current;
@@ -78,12 +72,16 @@ export default function ScrollyCanvas() {
     ctx.drawImage(img, x, y, w, h);
   }, []);
 
-  const preloadAllFrames = useCallback((bp: Breakpoint) => {
-    for (let i = 0; i < FRAME_COUNT; i++) {
+  const loadWindow = useCallback((centerIndex: number, bp: Breakpoint) => {
+    const start = Math.max(0, centerIndex - WINDOW_SIZE);
+    const end = Math.min(FRAME_COUNT - 1, centerIndex + WINDOW_SIZE);
+
+    for (let i = start; i <= end; i++) {
       if (!imagesRef.current[i]) {
         const img = new Image();
         img.src = getFrameUrl(i, bp);
         img.onload = () => {
+          // If this image finishes loading and it's the current frame, draw it immediately
           if (currentFrameRef.current === i) {
             drawImage(i, bp);
           }
@@ -97,7 +95,7 @@ export default function ScrollyCanvas() {
   useEffect(() => {
     const bp = getBreakpoint();
     setCurrentBp(bp);
-    
+
     // Reset cache on breakpoint change (optional, but good for crispness)
     imagesRef.current = {};
     setLoaded(false);
@@ -121,7 +119,7 @@ export default function ScrollyCanvas() {
         drawImage(currentFrameRef.current, newBp);
       }
     };
-    
+
     // Debounce resize
     let timeoutId: NodeJS.Timeout;
     const debouncedResize = () => {
@@ -139,21 +137,22 @@ export default function ScrollyCanvas() {
       imagesRef.current[0] = img0;
       setLoaded(true);
       drawImage(0, bp);
-      // Preload all remaining frames immediately in background
-      preloadAllFrames(bp);
+      // Preload initial window
+      loadWindow(0, bp);
     };
 
     return () => {
       window.removeEventListener("resize", debouncedResize);
       clearTimeout(timeoutId);
     };
-  }, [drawImage, preloadAllFrames]);
+  }, [drawImage, loadWindow]);
 
   // Sync scroll to frame
   useMotionValueEvent(frameIndex, "change", (latest) => {
     const frame = Math.round(latest);
     if (frame !== currentFrameRef.current) {
       currentFrameRef.current = frame;
+      loadWindow(frame, currentBp);
       drawImage(frame, currentBp);
     }
   });
@@ -174,7 +173,7 @@ export default function ScrollyCanvas() {
         />
         {/* Subtle vignette */}
         <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.5)_100%)]" />
-        <Overlay scrollProgress={smoothProgress} />
+        <Overlay scrollProgress={scrollYProgress} />
       </div>
     </div>
   );
