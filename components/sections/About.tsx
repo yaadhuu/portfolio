@@ -2,6 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
+import SplitText from "@/components/ui/SplitText";
 
 function Counter({ from, to, duration = 2 }: { from: number; to: number; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -26,53 +27,76 @@ function Counter({ from, to, duration = 2 }: { from: number; to: number; duratio
   return <span ref={ref}>{count}</span>;
 }
 
+const stats = [
+  { value: 2, label: "Internships" },
+  { value: 4, label: "Projects Shipped" },
+  { value: 6, label: "Certifications" },
+  { value: 8.57, label: "CGPA / 10", isDecimal: true },
+];
+
 export default function About() {
   return (
-    <section id="about" className="py-24 px-6 md:px-12 max-w-6xl mx-auto">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-8 items-center">
-        
-        {/* Left Identity */}
+    <section id="about" className="py-20 px-6 md:px-12 max-w-5xl mx-auto w-full">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        className="mb-12"
+      >
+        <span className="text-xs uppercase tracking-widest text-zinc-600 font-space mb-2 block">
+          About
+        </span>
+        <h2 className="text-3xl font-semibold font-archivo text-white tracking-tight">
+          <SplitText text="Who I Am" />
+        </h2>
+      </motion.div>
+
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-12 md:gap-8">
+        {/* Left: narrative */}
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.8 }}
-          className="space-y-6"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="md:col-span-3"
         >
-          <div className="font-mono text-sm text-text-secondary tracking-widest uppercase">
-            VIT Amaravati \u00B7 CSE \u00B7 3rd Year
+          <div className="space-y-4 text-sm md:text-base font-space text-zinc-400 leading-relaxed">
+            <p>
+              Computer Science student at <span className="text-white">VIT Amaravati</span>, 
+              building at the intersection of AI and full-stack engineering.
+            </p>
+            <p>
+              From custom LLM memory buffers to ML inference pipelines, I care about systems 
+              that actually work in production — not just demos that look good in a notebook.
+            </p>
+            <p>
+              When I'm not coding, I'm curating visual inspiration on Cosmos
+              or exploring the space between technology and aesthetics.
+            </p>
           </div>
-          <h2 className="text-3xl font-semibold text-text-primary">
-            CGPA: 8.57 <span className="text-text-muted">/ 10.0</span>
-          </h2>
-          <p className="text-lg text-text-secondary leading-relaxed max-w-md">
-            I&apos;m a Computer Science student at VIT Amaravati building at the intersection of AI and full-stack engineering. From custom LLM memory buffers to ML inference pipelines, I care about systems that actually work in production.
-          </p>
         </motion.div>
 
-        {/* Right Stats */}
+        {/* Right: stats grid */}
         <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="grid grid-cols-2 gap-4"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="md:col-span-2 grid grid-cols-2 gap-3"
         >
-          {[
-            { value: 2, label: "Internships" },
-            { value: 4, label: "Projects shipped" },
-            { value: 3, label: "Certs" },
-            { value: "AWS", label: "Cloud Certified", isText: true },
-          ].map((stat, i) => (
-            <div key={i} className="p-6 rounded-2xl border border-border bg-bg-card flex flex-col items-center justify-center text-center space-y-2 hover:border-border-hover transition-colors">
-              <div className="text-4xl font-bold font-mono text-text-primary">
-                {stat.isText ? stat.value : <Counter from={0} to={stat.value as number} />}
+          {stats.map((stat, i) => (
+            <div
+              key={i}
+              className="p-4 rounded-lg bg-zinc-900 border border-zinc-800 flex flex-col items-center justify-center text-center hover:border-zinc-700 transition-colors"
+            >
+              <div className="text-2xl font-bold font-mono text-white mb-1">
+                {stat.isDecimal ? stat.value : <Counter from={0} to={stat.value} />}
               </div>
-              <div className="text-sm font-medium text-text-muted">{stat.label}</div>
+              <div className="text-xs font-space text-zinc-500">{stat.label}</div>
             </div>
           ))}
         </motion.div>
-
       </div>
     </section>
   );

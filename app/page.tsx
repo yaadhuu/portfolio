@@ -1,25 +1,26 @@
 import ScrollyCanvas from "@/components/canvas/ScrollyCanvas";
-import Overlay from "@/components/overlay/Overlay";
-import Projects from "@/components/sections/Projects";
+import About from "@/components/sections/About";
 import Experience from "@/components/sections/Experience";
 import Stack from "@/components/sections/Stack";
+import Projects from "@/components/sections/Projects";
+import Certifications from "@/components/sections/Certifications";
+import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
-import Noise from "@/components/ui/Noise";
 
 export default function Home() {
   return (
-    <main className="relative bg-black min-h-screen overflow-x-hidden selection:bg-white selection:text-black">
-      <Noise />
-      
-      <div className="relative">
-        <ScrollyCanvas />
-        <Overlay />
-      </div>
-      
-      <div className="relative z-20 bg-black pt-32 pb-24">
-        <Projects />
+    <main className="min-h-screen bg-[#0a0a0a] text-white selection:bg-blue-500/20 selection:text-white relative overflow-x-hidden">
+      {/* Hero Scroll Sequence */}
+      <ScrollyCanvas />
+
+      {/* Content — starts after sticky release at 500vh */}
+      <div className="relative z-20 bg-[#0a0a0a]">
+        <About />
         <Experience />
         <Stack />
+        <Projects />
+        <Certifications />
+        <Contact />
         <Footer />
       </div>
     </main>

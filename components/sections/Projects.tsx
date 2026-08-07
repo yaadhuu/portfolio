@@ -1,13 +1,31 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef, MouseEvent } from "react";
+import { motion } from "framer-motion";
+import Link from "next/link";
 import { PROJECTS } from "@/lib/data";
-import { ArrowUpRight, Github, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
+import SplitText from "@/components/ui/SplitText";
 
+function CardSpotlight({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
 
+  const handleMouseMove = (e: MouseEvent) => {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    ref.current.style.setProperty("--mouse-x", `${x}%`);
+    ref.current.style.setProperty("--mouse-y", `${y}%`);
+  };
 
-/* ─────────── Individual Project Card ─────────── */
+  return (
+    <div ref={ref} className="card-spotlight" onMouseMove={handleMouseMove}>
+      {children}
+    </div>
+  );
+}
+
 function ProjectCard({
   project,
   index,
@@ -17,275 +35,118 @@ function ProjectCard({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 60 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      whileHover={{ scale: 1.015 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ type: "spring", stiffness: 300, damping: 20 }}
-      className="relative group flex-shrink-0 w-[85vw] md:w-[42vw] lg:w-[36vw] xl:w-[30vw] snap-center"
+      whileHover={{ y: -4 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ delay: index * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      className="relative"
     >
-      <div className="relative h-full rounded-2xl border border-white/10 transition-all duration-300 ease-out hover:border-white/25 overflow-hidden bg-[linear-gradient(135deg,rgba(20,20,22,0.9)_0%,rgba(12,12,14,0.95)_100%)]">
-        <div className="relative z-10 p-8 md:p-10 flex flex-col h-full min-h-[480px]">
-          {/* Header: Index + Tags */}
-          <div className="flex items-start justify-between mb-10">
-            <span className="font-mono text-[11px] text-white/20 tracking-widest">
-              {String(index + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")}
-            </span>
-            <div className="flex gap-2 flex-wrap justify-end max-w-[70%]">
-              {project.tags.map((tag) => (
+      <CardSpotlight>
+        <div className="relative h-full rounded-xl border border-zinc-800 bg-zinc-900/60 backdrop-blur p-6 transition-all duration-200 hover:border-zinc-600 hover:shadow-[0_0_30px_rgba(37,99,235,0.07)] flex flex-col justify-between min-h-[300px]">
+          {/* Card Link overlay */}
+          <Link href={`/projects/${project.id}`} className="absolute inset-0 z-0 rounded-xl" />
+
+          {/* Card Contents (wrapped with pointer-events-none so click goes through to overlay Link) */}
+          <div className="relative z-10 pointer-events-none flex-1 flex flex-col">
+            {/* Top: index + tags */}
+            <div className="flex items-start justify-between mb-5">
+              <span className="font-mono text-[10px] text-zinc-700 tracking-widest">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div className="flex gap-1.5 flex-wrap justify-end">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-xs font-space text-zinc-500 bg-zinc-800 border border-zinc-700/50 px-2 py-0.5 rounded"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Title + subtitle */}
+            <h3 className="text-lg font-semibold font-archivo text-white tracking-tight mb-1 leading-tight">
+              {project.title}
+            </h3>
+            <p className="text-xs font-space text-zinc-500 mb-3">{project.subtitle}</p>
+
+            {/* Description */}
+            <p className="text-sm font-space text-zinc-400 leading-relaxed mb-5 line-clamp-3">
+              {project.description}
+            </p>
+
+            {/* Stack */}
+            <div className="flex flex-wrap gap-1.5 mb-5 mt-auto">
+              {project.stack.map((tech) => (
                 <span
-                  key={tag}
-                  className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/60 border border-white/[0.06] bg-white/[0.02] px-2.5 py-1 rounded-full"
+                  key={tech}
+                  className="text-xs font-mono text-zinc-500 bg-zinc-800/60 px-2 py-0.5 rounded"
                 >
-                  {tag}
+                  {tech}
                 </span>
               ))}
             </div>
           </div>
 
-          {/* Body */}
-          <div className="flex-1 flex flex-col justify-end">
-            <p className="font-space text-[11px] uppercase tracking-[0.25em] text-white/30 mb-3">
-              {project.subtitle}
-            </p>
-            <h3 className="font-syne text-4xl md:text-5xl font-bold text-white tracking-tight leading-[0.95] mb-5">
-              {project.title}
-            </h3>
-            <p className="font-space text-white/40 text-[15px] leading-relaxed mb-8 max-w-md">
-              {project.description}
-            </p>
-
-            {/* Footer: Tech Stack + Links */}
-            <div className="pt-6 border-t border-white/[0.06]">
-              <div className="flex items-center justify-between">
-                <div className="flex gap-3 flex-wrap max-w-[65%]">
-                  {project.stack.map((tech) => (
-                    <span key={tech} className="font-space text-[13px] text-white/50 font-medium">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex gap-3">
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:border-white/30 transition-all duration-300"
-                    >
-                      <Github size={16} />
-                    </a>
-                  )}
-                  {project.demo && project.demo !== "#" && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:border-white/30 hover:bg-white/5 transition-all duration-300"
-                    >
-                      <ArrowUpRight size={16} />
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
-/* ─────────── Bento Card for Mobile ─────────── */
-function BentoCard({
-  project,
-  index,
-  size,
-}: {
-  project: (typeof PROJECTS)[number];
-  index: number;
-  size: "large" | "small";
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 40, scale: 0.96 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      whileHover={{ scale: 1.015 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ type: "spring", stiffness: 300, damping: 20 }}
-      className={size === "large" ? "col-span-2" : "col-span-1"}
-    >
-      <div className="relative h-full rounded-2xl border border-white/10 transition-all duration-300 ease-out hover:border-white/25 overflow-hidden group bg-[linear-gradient(145deg,rgba(20,20,22,0.9),rgba(12,12,14,0.95))]">
-        <div className={`relative z-10 flex flex-col h-full ${size === "large" ? "p-7 min-h-[320px]" : "p-6 min-h-[280px]"}`}>
-          {/* Tags */}
-          <div className="flex gap-1.5 flex-wrap mb-6">
-            {project.tags.slice(0, 3).map((tag) => (
-              <span
-                key={tag}
-                className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/60 border border-white/[0.06] bg-white/[0.02] px-2 py-0.5 rounded-full"
+          {/* Links Footer (relative z-10 pointer-events-auto to capture direct link clicks) */}
+          <div className="relative z-10 flex items-center gap-3 pt-4 border-t border-zinc-800 pointer-events-auto">
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 text-xs font-space text-zinc-500 hover:text-white transition-colors"
               >
-                {tag}
-              </span>
-            ))}
-          </div>
-
-          {/* Content */}
-          <div className="flex-1 flex flex-col justify-end">
-            <h3
-              className={`font-syne font-bold text-white tracking-tight leading-[0.95] mb-2 ${
-                size === "large" ? "text-3xl" : "text-2xl"
-              }`}
-            >
-              {project.title}
-            </h3>
-            <p className="font-space text-white/35 text-[13px] leading-relaxed mb-5">
-              {project.description}
-            </p>
-
-            {/* Links */}
-            <div className="flex gap-2">
-              {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-white/40"
-                >
-                  <Github size={13} />
-                </a>
-              )}
-              {project.demo && project.demo !== "#" && (
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-white/40"
-                >
-                  <ArrowUpRight size={13} />
-                </a>
-              )}
-            </div>
+                <Github size={13} />
+                <span>Source</span>
+              </a>
+            )}
+            {project.demo && project.demo !== "#" && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 text-xs font-space text-zinc-500 hover:text-white transition-colors"
+              >
+                <ArrowUpRight size={13} />
+                <span>Live</span>
+              </a>
+            )}
+            <span className="ml-auto flex items-center gap-1 text-xs font-space text-zinc-600 pointer-events-none">
+              View details <ArrowUpRight size={11} />
+            </span>
           </div>
         </div>
-      </div>
+      </CardSpotlight>
     </motion.div>
   );
 }
 
-/* ─────────── Main Projects Section ─────────── */
 export default function Projects() {
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(true);
-
-  const checkScroll = () => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
-    setCanScrollLeft(el.scrollLeft > 20);
-    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 20);
-  };
-
-  const scrollBy = (direction: "left" | "right") => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
-    const cardWidth = el.clientWidth * 0.38;
-    el.scrollBy({ left: direction === "left" ? -cardWidth : cardWidth, behavior: "smooth" });
-  };
-
   return (
-    <section id="projects" className="py-32 overflow-hidden">
-      {/* Section Header */}
-      <div className="px-6 md:px-12 lg:px-20 max-w-[90rem] mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-16 flex items-end justify-between"
-        >
-          <div>
-            <span className="font-space text-[11px] uppercase tracking-[0.3em] text-white/30 mb-4 block">
-              Featured Work
-            </span>
-            <h2 className="font-syne text-[clamp(3rem,8vw,7rem)] font-extrabold text-white tracking-[-0.03em] leading-[0.85]">
-              Selected<br />
-              <span className="text-white/15">Projects.</span>
-            </h2>
-          </div>
+    <section id="projects" className="py-20 px-6 md:px-12 max-w-5xl mx-auto w-full">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        className="mb-12"
+      >
+        <span className="text-xs uppercase tracking-widest text-zinc-600 font-space mb-2 block">
+          Work
+        </span>
+        <h2 className="text-3xl font-semibold font-archivo text-white tracking-tight">
+          <SplitText text="Projects" />
+        </h2>
+      </motion.div>
 
-          {/* Desktop Navigation Arrows */}
-          <div className="hidden md:flex gap-3 mb-4">
-            <button
-              onClick={() => scrollBy("left")}
-              disabled={!canScrollLeft}
-              className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:border-white/30 transition-all duration-300 disabled:opacity-20 disabled:cursor-not-allowed"
-              aria-label="Scroll left"
-            >
-              <ChevronLeft size={20} />
-            </button>
-            <button
-              onClick={() => scrollBy("right")}
-              disabled={!canScrollRight}
-              className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:border-white/30 transition-all duration-300 disabled:opacity-20 disabled:cursor-not-allowed"
-              aria-label="Scroll right"
-            >
-              <ChevronRight size={20} />
-            </button>
-          </div>
-        </motion.div>
-
-        <div className="h-[1px] w-full bg-white/[0.06] mb-16" />
-      </div>
-
-      {/* ──── Desktop: Horizontal Scroll-Snap Carousel ──── */}
-      <div className="hidden md:block">
-        <div
-          ref={scrollContainerRef}
-          onScroll={checkScroll}
-          className="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar px-6 md:px-12 lg:px-20 pb-4"
-          style={{ scrollPaddingLeft: "clamp(1.5rem, 5vw, 5rem)" }}
-        >
-          {PROJECTS.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
-          ))}
-          {/* Trailing spacer for last card to snap correctly */}
-          <div className="flex-shrink-0 w-6 md:w-12 lg:w-20" aria-hidden />
-        </div>
-
-        {/* Scroll Progress Indicator */}
-        <div className="px-6 md:px-12 lg:px-20 max-w-[90rem] mx-auto mt-10">
-          <div className="h-[1px] w-full bg-white/[0.06] relative">
-            <ScrollProgress containerRef={scrollContainerRef} />
-          </div>
-        </div>
-      </div>
-
-      {/* ──── Mobile: Bento Grid ──── */}
-      <div className="md:hidden px-4">
-        <div className="grid grid-cols-2 gap-3">
-          {PROJECTS.map((project, index) => (
-            <BentoCard
-              key={project.id}
-              project={project}
-              index={index}
-              size={index === 0 || index === 3 ? "large" : "small"}
-            />
-          ))}
-        </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">
+        {PROJECTS.map((project, index) => (
+          <ProjectCard key={project.id} project={project} index={index} />
+        ))}
       </div>
     </section>
-  );
-}
-
-/* ─────────── Scroll Progress Bar ─────────── */
-function ScrollProgress({ containerRef }: { containerRef: React.RefObject<HTMLDivElement | null> }) {
-  const { scrollXProgress } = useScroll({ container: containerRef });
-  const width = useTransform(scrollXProgress, [0, 1], ["0%", "100%"]);
-
-  return (
-    <motion.div
-      className="absolute top-0 left-0 h-full bg-white/30"
-      style={{ width }}
-    />
   );
 }

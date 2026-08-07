@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import "./globals.css";
 import LenisProvider from "@/components/layout/LenisProvider";
 import NoiseOverlay from "@/components/ui/NoiseOverlay";
@@ -7,11 +6,11 @@ import Navbar from "@/components/layout/Navbar";
 
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { Syne, Space_Grotesk } from "next/font/google";
+import { Archivo, Space_Grotesk } from "next/font/google";
 
-const syne = Syne({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-syne",
+  variable: "--font-archivo",
 });
 
 const spaceGrotesk = Space_Grotesk({
@@ -32,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${GeistSans.variable} ${GeistMono.variable} ${syne.variable} ${spaceGrotesk.variable} font-sans antialiased bg-background text-text-primary min-h-screen`}
+        className={`${GeistSans.variable} ${GeistMono.variable} ${archivo.variable} ${spaceGrotesk.variable} font-sans antialiased bg-background text-text-primary min-h-screen`}
       >
         <NoiseOverlay />
         <LenisProvider>

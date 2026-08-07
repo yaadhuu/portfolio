@@ -3,52 +3,72 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary:      #000000;   /* Pure black for seamless canvas blend */
-  --bg-secondary:    #0a0a0a;   /* Section alternates */
-  --bg-card:         rgba(20, 20, 20, 0.4);   /* Glass card backgrounds */
-  --bg-hover:        rgba(30, 30, 30, 0.6);   /* Hover state on cards */
-  --accent-primary:  #ffffff;   /* Minimalist white */
-  --accent-secondary:#888888;   /* Subtle grey */
-  --accent-glow:     rgba(255, 255, 255, 0.03); /* Card glow */
-  --text-primary:    #ffffff;
-  --text-secondary:  #a1a1aa;   /* Zinc-400 */
-  --text-muted:      #52525b;   /* Zinc-600 */
-  --border:          rgba(255, 255, 255, 0.05);
-  --border-hover:    rgba(255, 255, 255, 0.1);
+  --bg-primary:      #0a0a0a;
+  --bg-secondary:    #111111;
+  --bg-card:         rgba(24, 24, 27, 0.6);
+  --bg-hover:        rgba(39, 39, 42, 0.6);
+  --accent-primary:  #ffffff;
+  --accent-blue:     #2563EB;
+  --accent-secondary:#888888;
+  --text-primary:    #fafafa;
+  --text-secondary:  #a1a1aa;
+  --text-muted:      #52525b;
+  --border:          rgba(255, 255, 255, 0.07);
+  --border-hover:    rgba(255, 255, 255, 0.15);
 }
 
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  /* Smooth scrolling is handled by Lenis */
 }
 
-/* Custom Selection */
 ::selection {
-  background-color: var(--accent-primary);
+  background-color: rgba(37, 99, 235, 0.3);
   color: white;
 }
 
-/* Scrollbar customization */
-::-webkit-scrollbar {
-  width: 8px;
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #27272a; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+/* No-scrollbar utility */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Marquee animations */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }
-::-webkit-scrollbar-track {
-  background: var(--bg-primary);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--bg-card);
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
 }
 
-/* Utility to hide scrollbar for horizontal scrolling containers */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+.animate-marquee-left {
+  animation: marquee-left 35s linear infinite;
 }
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+.animate-marquee-right {
+  animation: marquee-right 35s linear infinite;
+}
+
+/* Card spotlight utility */
+.card-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+.card-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(37, 99, 235, 0.06),
+    transparent 40%
+  );
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.2s;
 }

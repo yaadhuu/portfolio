@@ -1,48 +1,93 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
+import { useEffect, useState } from "react";
 
-export default function Overlay() {
-  return (
-    <div className="relative z-10 flex min-h-screen items-center justify-center px-6 pt-20">
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="flex flex-col items-start max-w-2xl w-full"
-      >
-        <div className="flex items-center gap-4 mb-8">
-          <div className="h-[1px] w-12 bg-white/30" />
-          <span className="font-space text-white/60 text-xs uppercase tracking-[0.3em] font-medium">
-            SWE & Design Engineer
-          </span>
-        </div>
+export default function Overlay({ scrollProgress }: { scrollProgress?: MotionValue<number> }) {
+  const [reducedMotion, setReducedMotion] = useState(false);
 
-        <h1 className="font-syne font-extrabold text-[clamp(2.5rem,10vw,7rem)] tracking-tight text-white leading-[0.9] mb-6">
-          Architecting <br />
-          <span className="text-white/40 italic">Intelligence.</span>
-        </h1>
+  useEffect(() => {
+    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
 
-        <p className="font-space text-sm text-white/50 leading-relaxed max-w-lg mb-10">
-          Building systems at the bleeding edge of machine learning and human interface design. 
-          Where pixel-perfect aesthetics meet industrial-grade code performance.
-        </p>
+  const defaultScroll = useScroll();
+  const scrollYProgress = scrollProgress || defaultScroll.scrollYProgress;
 
-        <a 
-          href="#projects"
-          className="group relative inline-flex items-center gap-4 overflow-hidden rounded-full border border-white/10 bg-white/[0.02] px-8 py-4 transition-all duration-300 hover:border-white/30 hover:bg-white/[0.05]"
-        >
-          <span className="font-space text-xs font-semibold uppercase tracking-widest text-white">
-            View Work
-          </span>
-          <div className="relative flex h-5 w-5 items-center justify-center overflow-hidden rounded-full bg-white/10 transition-transform duration-300 group-hover:bg-white/20">
-            <svg className="w-3 h-3 text-white transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
+  // 0%: Name — starts center, translates up and out
+  const nameOpacity = useTransform(scrollYProgress, [0, 0.12, 0.22], [1, 1, 0]);
+  const nameY = useTransform(scrollYProgress, [0, 0.22], [0, -150]);
+
+  // 25%: Title — enters from bottom, stays, exits to top
+  const titleOpacity = useTransform(scrollYProgress, [0.18, 0.26, 0.38, 0.44], [0, 1, 1, 0]);
+  const titleY = useTransform(scrollYProgress, [0.12, 0.26, 0.38, 0.46], [100, 0, 0, -150]);
+
+  // 50%: Summary — enters from bottom, stays, exits to top
+  const summaryOpacity = useTransform(scrollYProgress, [0.40, 0.48, 0.60, 0.66], [0, 1, 1, 0]);
+  const summaryY = useTransform(scrollYProgress, [0.34, 0.48, 0.60, 0.68], [100, 0, 0, -150]);
+
+  // 75%: Scroll to explore indicator
+  const transitionOpacity = useTransform(scrollYProgress, [0.66, 0.74, 0.90, 0.96], [0, 1, 1, 0]);
+  const transitionY = useTransform(scrollYProgress, [0.66, 0.74], [20, 0]);
+
+  if (reducedMotion) {
+    return (
+      <div className="pointer-events-none absolute inset-0 z-10">
+        <div className="sticky top-0 h-screen flex items-center justify-center">
+          <div className="text-center">
+            <h1 className="text-5xl font-bold font-archivo text-white">Yeadhu Krishna.</h1>
+            <p className="text-lg font-space text-zinc-400 mt-3">AI/ML & Full-Stack Engineer</p>
           </div>
-        </a>
-      </motion.div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="pointer-events-none absolute inset-0 z-10">
+      <div className="sticky top-0 h-screen w-full overflow-hidden">
+
+        {/* 0%: Name — centered */}
+        <motion.div
+          style={{ opacity: nameOpacity, y: nameY }}
+          className="absolute inset-0 flex items-center justify-center"
+        >
+          <h1 className="text-5xl md:text-6xl font-bold font-archivo text-white tracking-tight text-center leading-tight">
+            Yeadhu<br />Krishna.
+          </h1>
+        </motion.div>
+
+        {/* 25%: Title — left */}
+        <motion.div
+          style={{ opacity: titleOpacity, y: titleY }}
+          className="absolute left-8 md:left-16 top-1/2 -translate-y-1/2"
+        >
+          <h2 className="text-2xl md:text-3xl font-medium font-space text-white leading-snug">
+            AI/ML &<br />Full-Stack Engineer
+          </h2>
+        </motion.div>
+
+        {/* 50%: Summary — right */}
+        <motion.div
+          style={{ opacity: summaryOpacity, y: summaryY }}
+          className="absolute right-8 md:right-16 top-1/2 -translate-y-1/2 max-w-xs text-right"
+        >
+          <p className="text-sm md:text-base font-space text-zinc-300 leading-relaxed">
+            Building intelligent systems.<br />
+            Neural networks to scalable web architecture.
+          </p>
+        </motion.div>
+
+        {/* 75%: Transition */}
+        <motion.div
+          style={{ opacity: transitionOpacity, y: transitionY }}
+          className="absolute inset-x-0 bottom-20 flex justify-center"
+        >
+          <p className="text-xs uppercase tracking-[0.25em] font-space text-zinc-500">
+            Scroll to explore ↓
+          </p>
+        </motion.div>
+
+      </div>
     </div>
   );
 }
-

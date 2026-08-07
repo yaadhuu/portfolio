@@ -25,7 +25,7 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-geist-sans)"],
         mono: ["var(--font-geist-mono)"],
-        syne: ["var(--font-syne)"],
+        archivo: ["var(--font-archivo)"],
         space: ["var(--font-space)"],
       },
       backgroundImage: {

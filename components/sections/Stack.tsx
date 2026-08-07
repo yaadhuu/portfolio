@@ -2,43 +2,63 @@
 
 import { motion } from "framer-motion";
 import { SKILLS } from "@/lib/data";
+import SplitText from "@/components/ui/SplitText";
+
+const categories = [
+  { label: "AI / ML", key: "ai" as const },
+  { label: "Frontend", key: "frontend" as const },
+  { label: "Backend", key: "backend" as const },
+  { label: "Languages", key: "languages" as const },
+];
 
 export default function Stack() {
-  const allSkills = [...SKILLS.frontend, ...SKILLS.backend, ...SKILLS.languages, ...SKILLS.ai];
-
   return (
-    <section id="stack" className="py-24 px-6 md:px-12 lg:px-20 max-w-5xl mx-auto w-full">
+    <section id="stack" className="py-20 px-6 md:px-12 max-w-5xl mx-auto w-full">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="mb-16"
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        className="mb-12"
       >
-        <span className="font-space text-[11px] uppercase tracking-[0.3em] text-white/30 mb-4 block">
+        <span className="text-xs uppercase tracking-widest text-zinc-600 font-space mb-2 block">
           Arsenal
         </span>
-        <h2 className="font-syne text-[clamp(2.5rem,6vw,5rem)] font-extrabold text-white tracking-[-0.03em] leading-[0.85]">
-          Stack.
+        <h2 className="text-3xl font-semibold font-archivo text-white tracking-tight">
+          <SplitText text="Tech Stack" />
         </h2>
       </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-50px" }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="max-w-3xl"
-      >
-        <p className="font-space text-base md:text-lg leading-loose text-white/40">
-          {allSkills.map((skill, index) => (
-            <span key={skill}>
-              <span className="text-white hover:text-white/80 transition-colors cursor-default">{skill}</span>
-              {index !== allSkills.length - 1 && <span className="mx-3 text-white/20">•</span>}
+      <div className="flex flex-col gap-8">
+        {categories.map(({ label, key }, catIdx) => (
+          <motion.div
+            key={key}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ delay: catIdx * 0.07, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col md:flex-row md:items-center gap-3 md:gap-6"
+          >
+            <span className="text-xs uppercase tracking-widest text-zinc-600 font-space w-24 shrink-0">
+              {label}
             </span>
-          ))}
-        </p>
-      </motion.div>
+            <div className="flex flex-wrap gap-2">
+              {SKILLS[key].map((skill, i) => (
+                <motion.span
+                  key={skill}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: catIdx * 0.05 + i * 0.03, duration: 0.3 }}
+                  className="inline-flex items-center px-3 py-1.5 rounded-md text-sm font-space text-zinc-300 bg-zinc-900 border border-zinc-800 hover:border-zinc-600 hover:text-white transition-all duration-200 cursor-default"
+                >
+                  {skill}
+                </motion.span>
+              ))}
+            </div>
+          </motion.div>
+        ))}
+      </div>
     </section>
   );
 }

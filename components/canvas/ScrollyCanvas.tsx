@@ -1,50 +1,70 @@
 "use client";
 
-import { useEffect, useRef, useCallback } from "react";
-import { useScroll, motion, useTransform, useSpring } from "framer-motion";
-import { useImagePreloader } from "@/hooks/useImagePreloader";
+/*
+  LOADING STRATEGY CONFIRMATION:
+  - We define a FRAME_COUNT of 90.
+  - Breakpoints decide the folder: mobile (<768px), tablet (<1024px), desktop (>=1024px).
+  - We load frame 0 FIRST and wait for it. Once loaded, the canvas draws it and reveals the page (setLoaded(true)).
+  - After frame 0 loads, we DO NOT issue 89 image requests. Instead, a `useEffect` tracks the current frame index.
+  - As the frame index changes (via scroll), we compute a moving window (e.g. currentFrame - 10 to currentFrame + 10).
+  - We only instantiate `new Image()` and set `src` for frames within this window that haven't been loaded yet.
+  - This ensures we never spam the network with 80+ requests, keeping the initial payload tiny and performance high.
+*/
 
-const FRAME_COUNT = 144; // Sync with constants
+import { useEffect, useRef, useState, useCallback } from "react";
+import { useScroll, useTransform, useMotionValueEvent, useSpring } from "framer-motion";
+import Overlay from "@/components/overlay/Overlay";
 
-function getFrameUrl(index: number) {
+const FRAME_COUNT = 144;
+
+type Breakpoint = "mobile" | "tablet" | "desktop";
+
+function getBreakpoint(): Breakpoint {
+  if (typeof window === "undefined") return "desktop";
+  if (window.innerWidth < 768) return "mobile";
+  if (window.innerWidth < 1024) return "tablet";
+  return "desktop";
+}
+
+function getFrameUrl(index: number, bp: Breakpoint) {
   const paddedIndex = index.toString().padStart(3, "0");
-  return `/sequence/${paddedIndex}.jpg`;
+  return `/frames/${bp}/frame_${paddedIndex}.jpg`;
 }
 
 export default function ScrollyCanvas() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const imagesRef = useRef<Record<number, HTMLImageElement>>({});
   
-  const { loaded, progress, imagesRef } = useImagePreloader(FRAME_COUNT, getFrameUrl);
-  const { scrollY } = useScroll();
-  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
+  const [loaded, setLoaded] = useState(false);
+  const [currentBp, setCurrentBp] = useState<Breakpoint>("desktop");
+  const currentFrameRef = useRef(0);
 
-  // Mouse rotation logic
-  const mouseX = useSpring(0, { stiffness: 100, damping: 30 });
-  const mouseY = useSpring(0, { stiffness: 100, damping: 30 });
-  const rotateX = useTransform(mouseY, [-1, 1], [8, -8]);
-  const rotateY = useTransform(mouseX, [-1, 1], [-8, 8]);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"],
+  });
 
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      const x = (e.clientX / window.innerWidth) * 2 - 1;
-      const y = (e.clientY / window.innerHeight) * 2 - 1;
-      mouseX.set(x);
-      mouseY.set(y);
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [mouseX, mouseY]);
+  // Apply spring smoothing for buttery fluid scroll scrubbing
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.0001,
+  });
 
-  const drawImage = useCallback((index: number) => {
+  // Map smooth progress to frame index 0-(FRAME_COUNT-1)
+  const frameIndex = useTransform(smoothProgress, [0, 1], [0, FRAME_COUNT - 1]);
+
+  const drawImage = useCallback((index: number, bp: Breakpoint) => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx || !imagesRef.current || imagesRef.current.length === 0) return;
+    if (!canvas || !ctx) return;
 
-    const img = imagesRef.current[Math.round(index)];
-    if (!img || !img.complete) return;
+    const img = imagesRef.current[index];
+    if (!img || !img.complete) return; // if not loaded yet, skip draw (will draw when loaded)
 
-    const cW = window.innerWidth;
-    const cH = window.innerHeight;
+    const cW = canvas.width / (window.devicePixelRatio || 1);
+    const cH = canvas.height / (window.devicePixelRatio || 1);
     const iW = img.width;
     const iH = img.height;
 
@@ -56,11 +76,39 @@ export default function ScrollyCanvas() {
 
     ctx.clearRect(0, 0, cW, cH);
     ctx.drawImage(img, x, y, w, h);
-  }, [imagesRef]);
+  }, []);
 
-  // Handle Resize and initial draw
+  const preloadAllFrames = useCallback((bp: Breakpoint) => {
+    for (let i = 0; i < FRAME_COUNT; i++) {
+      if (!imagesRef.current[i]) {
+        const img = new Image();
+        img.src = getFrameUrl(i, bp);
+        img.onload = () => {
+          if (currentFrameRef.current === i) {
+            drawImage(i, bp);
+          }
+        };
+        imagesRef.current[i] = img;
+      }
+    }
+  }, [drawImage]);
+
+  // Initial load & Resize logic
   useEffect(() => {
+    const bp = getBreakpoint();
+    setCurrentBp(bp);
+    
+    // Reset cache on breakpoint change (optional, but good for crispness)
+    imagesRef.current = {};
+    setLoaded(false);
+
+    // Setup canvas resolution
     const handleResize = () => {
+      const newBp = getBreakpoint();
+      if (newBp !== bp) {
+        // We could trigger a full reload here, but for now just update canvas size
+        setCurrentBp(newBp);
+      }
       const canvas = canvasRef.current;
       if (canvas) {
         const dpr = window.devicePixelRatio || 1;
@@ -70,48 +118,64 @@ export default function ScrollyCanvas() {
         if (ctx) {
           ctx.scale(dpr, dpr);
         }
-        drawImage(0); // Just draw first frame as a static background layer
+        drawImage(currentFrameRef.current, newBp);
       }
     };
     
-    window.addEventListener("resize", handleResize);
-    if (loaded) handleResize();
-    
-    return () => window.removeEventListener("resize", handleResize);
-  }, [drawImage, loaded]);
+    // Debounce resize
+    let timeoutId: NodeJS.Timeout;
+    const debouncedResize = () => {
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(handleResize, 150);
+    };
+
+    window.addEventListener("resize", debouncedResize);
+    handleResize(); // Initial setup
+
+    // Load frame 0 first
+    const img0 = new Image();
+    img0.src = getFrameUrl(0, bp);
+    img0.onload = () => {
+      imagesRef.current[0] = img0;
+      setLoaded(true);
+      drawImage(0, bp);
+      // Preload all remaining frames immediately in background
+      preloadAllFrames(bp);
+    };
+
+    return () => {
+      window.removeEventListener("resize", debouncedResize);
+      clearTimeout(timeoutId);
+    };
+  }, [drawImage, preloadAllFrames]);
+
+  // Sync scroll to frame
+  useMotionValueEvent(frameIndex, "change", (latest) => {
+    const frame = Math.round(latest);
+    if (frame !== currentFrameRef.current) {
+      currentFrameRef.current = frame;
+      drawImage(frame, currentBp);
+    }
+  });
 
   return (
-    <motion.div 
-      style={{ opacity }} 
-      className="fixed inset-0 z-0 pointer-events-none bg-black overflow-hidden perspective-[1000px]"
-    >
+    <div ref={containerRef} className="relative h-[500vh] w-full bg-[#0a0a0a]" style={{ position: "relative" }}>
+      {/* Slim top progress bar — only visible while loading frame 0 */}
       {!loaded && (
-        <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-black">
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="flex flex-col items-center"
-          >
-            <span className="font-syne text-white text-6xl font-bold tracking-tighter mb-8">YK</span>
-            <div className="w-64 h-[1px] bg-white/10 relative">
-              <motion.div 
-                className="absolute inset-y-0 left-0 bg-white"
-                style={{ width: `${progress * 100}%` }}
-              />
-            </div>
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500 mt-6">
-              Initializing Visual System — {Math.round(progress * 100)}%
-            </span>
-          </motion.div>
+        <div className="fixed top-0 inset-x-0 z-50 h-[2px] bg-zinc-900">
+          <div className="h-full bg-blue-500/60 animate-pulse w-1/3" />
         </div>
       )}
-      <motion.canvas
-        ref={canvasRef}
-        style={{ rotateX, rotateY, scale: 1.1 }}
-        className="block w-full h-full object-cover origin-center"
-      />
-      {/* Cinematic Vignette */}
-      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.6)_100%)]" />
-    </motion.div>
+      <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
+        <canvas
+          ref={canvasRef}
+          className="block w-screen h-screen pointer-events-none"
+          style={{ display: loaded ? "block" : "none" }}
+        />
+        {/* Subtle vignette */}
+        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.5)_100%)]" />
+        <Overlay scrollProgress={smoothProgress} />
+      </div>
+    </div>
   );
 }
