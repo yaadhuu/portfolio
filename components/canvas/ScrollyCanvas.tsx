@@ -1,22 +1,13 @@
 "use client";
 
-/*
-  LOADING STRATEGY CONFIRMATION:
-  - We define a FRAME_COUNT of 100.
-  - Breakpoints decide the folder: mobile (<768px), tablet (<1024px), desktop (>=1024px).
-  - We load frame 0 FIRST and wait for it. Once loaded, the canvas draws it and reveals the page (setLoaded(true)).
-  - After frame 0 loads, we DO NOT issue 100 image requests. Instead, a useEffect tracks the current frame index.
-  - As the frame index changes (via scroll), we compute a moving window (currentFrame - 10 to currentFrame + 10).
-  - We only instantiate new Image() and set src for frames within this window that haven't been loaded yet.
-  - This ensures we never spam the network with 80+ requests, keeping the initial payload tiny and performance high.
-*/
-
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useScroll, useTransform, useMotionValueEvent } from "framer-motion";
 import Overlay from "@/components/overlay/Overlay";
 
-const FRAME_COUNT = 100;
-const WINDOW_SIZE = 10;
+// Updated to match the exact number of frames in public/frames/desktop
+const FRAME_COUNT = 144;
+// Slightly larger window for faster scrubbing
+const WINDOW_SIZE = 15;
 
 type Breakpoint = "mobile" | "tablet" | "desktop";
 
@@ -55,10 +46,12 @@ export default function ScrollyCanvas() {
     if (!canvas || !ctx) return;
 
     const img = imagesRef.current[index];
-    if (!img || !img.complete) return; // if not loaded yet, skip draw (will draw when loaded)
+    // CRITICAL FIX: Do not clear canvas if image is not ready to prevent black flashes
+    if (!img || !img.complete || img.naturalWidth === 0) return;
 
-    const cW = canvas.width / (window.devicePixelRatio || 1);
-    const cH = canvas.height / (window.devicePixelRatio || 1);
+    const dpr = window.devicePixelRatio || 1;
+    const cW = canvas.width / dpr;
+    const cH = canvas.height / dpr;
     const iW = img.width;
     const iH = img.height;
 
@@ -91,20 +84,15 @@ export default function ScrollyCanvas() {
     }
   }, [drawImage]);
 
-  // Initial load & Resize logic
   useEffect(() => {
     const bp = getBreakpoint();
     setCurrentBp(bp);
-
-    // Reset cache on breakpoint change (optional, but good for crispness)
     imagesRef.current = {};
     setLoaded(false);
 
-    // Setup canvas resolution
     const handleResize = () => {
       const newBp = getBreakpoint();
       if (newBp !== bp) {
-        // We could trigger a full reload here, but for now just update canvas size
         setCurrentBp(newBp);
       }
       const canvas = canvasRef.current;
@@ -113,14 +101,12 @@ export default function ScrollyCanvas() {
         canvas.width = window.innerWidth * dpr;
         canvas.height = window.innerHeight * dpr;
         const ctx = canvas.getContext("2d");
-        if (ctx) {
-          ctx.scale(dpr, dpr);
-        }
+        if (ctx) ctx.scale(dpr, dpr);
+        // On resize, redraw current frame
         drawImage(currentFrameRef.current, newBp);
       }
     };
 
-    // Debounce resize
     let timeoutId: NodeJS.Timeout;
     const debouncedResize = () => {
       clearTimeout(timeoutId);
@@ -130,14 +116,12 @@ export default function ScrollyCanvas() {
     window.addEventListener("resize", debouncedResize);
     handleResize(); // Initial setup
 
-    // Load frame 0 first
     const img0 = new Image();
     img0.src = getFrameUrl(0, bp);
     img0.onload = () => {
       imagesRef.current[0] = img0;
       setLoaded(true);
       drawImage(0, bp);
-      // Preload initial window
       loadWindow(0, bp);
     };
 
@@ -147,7 +131,6 @@ export default function ScrollyCanvas() {
     };
   }, [drawImage, loadWindow]);
 
-  // Sync scroll to frame
   useMotionValueEvent(frameIndex, "change", (latest) => {
     const frame = Math.round(latest);
     if (frame !== currentFrameRef.current) {
@@ -158,23 +141,24 @@ export default function ScrollyCanvas() {
   });
 
   return (
-    <div ref={containerRef} className="relative h-[500vh] w-full bg-[#0a0a0a]" style={{ position: "relative" }}>
-      {/* Slim top progress bar — only visible while loading frame 0 */}
+    // 600vh ensures the 144 frames are played slowly and cinematically
+    <section ref={containerRef} className="relative h-[600vh] w-full bg-[#0a0a0a]">
+      {/* Loading indicator */}
       {!loaded && (
         <div className="fixed top-0 inset-x-0 z-50 h-[2px] bg-zinc-900">
-          <div className="h-full bg-blue-500/60 animate-pulse w-1/3" />
+          <div className="h-full bg-white/40 animate-pulse w-1/3" />
         </div>
       )}
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
+
+      {/* Sticky viewport — canvas + overlay pinned while user scrolls through 600vh */}
+      <div className="sticky top-0 h-screen w-full overflow-hidden">
         <canvas
           ref={canvasRef}
-          className="block w-screen h-screen pointer-events-none"
+          className="absolute inset-0 w-full h-full pointer-events-none"
           style={{ display: loaded ? "block" : "none" }}
         />
-        {/* Subtle vignette */}
-        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.5)_100%)]" />
         <Overlay scrollProgress={scrollYProgress} loaded={loaded} />
       </div>
-    </div>
+    </section>
   );
 }

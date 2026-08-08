@@ -1,10 +1,12 @@
 "use client";
 
-import { motion, useTransform, useScroll, MotionValue } from "framer-motion";
+import { useTransform, useScroll, MotionValue, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 /* ── SVG rough underline beneath KRISHNA. ────────────────────────────── */
-function RoughUnderline({ visible }: { visible: boolean }) {
+function RoughUnderline({ progress }: { progress: MotionValue<number> }) {
+  // Reveal between progress 0.25 and 0.35 (during Scene 02)
+  const pathLength = useTransform(progress, [0.25, 0.35], [0, 1]);
   return (
     <motion.svg
       viewBox="0 0 220 12"
@@ -18,9 +20,7 @@ function RoughUnderline({ visible }: { visible: boolean }) {
         strokeWidth="1.4"
         strokeLinecap="round"
         fill="none"
-        initial={{ pathLength: 0 }}
-        animate={visible ? { pathLength: 1 } : { pathLength: 0 }}
-        transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
+        style={{ pathLength }}
       />
     </motion.svg>
   );
@@ -33,7 +33,8 @@ function FrameCounter({ scrollProgress }: { scrollProgress: MotionValue<number> 
   useEffect(() => {
     const unsubscribe = scrollProgress.on("change", (v) => {
       if (ref.current) {
-        const frame = Math.round(v * 99);
+        // Map 0-1 to 0-143 frames
+        const frame = Math.round(v * 143);
         ref.current.textContent = String(frame).padStart(3, "0");
       }
     });
@@ -41,7 +42,7 @@ function FrameCounter({ scrollProgress }: { scrollProgress: MotionValue<number> 
   }, [scrollProgress]);
 
   return (
-    <div className="absolute bottom-8 left-8 md:left-12 flex items-center gap-2 pointer-events-none select-none">
+    <div className="absolute bottom-8 left-8 md:left-12 flex items-center gap-2 pointer-events-none select-none z-20">
       <span className="font-mono text-[10px] tracking-[0.15em] text-white/20">
         [ <span ref={ref}>000</span> ]
       </span>
@@ -53,7 +54,6 @@ function FrameCounter({ scrollProgress }: { scrollProgress: MotionValue<number> 
 function ScrollCTA() {
   return (
     <div className="flex flex-col items-center gap-4">
-      {/* Track line with traveling light */}
       <div className="relative w-px h-14 bg-white/[0.06] overflow-hidden">
         <div className="absolute inset-x-0 h-3 w-px bg-white/60 scroll-line-travel" />
       </div>
@@ -73,7 +73,6 @@ export default function Overlay({
   loaded?: boolean;
 }) {
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setReducedMotion(
@@ -81,50 +80,59 @@ export default function Overlay({
     );
   }, []);
 
-  // Trigger mount animation once canvas is ready
-  useEffect(() => {
-    if (loaded) {
-      const timer = setTimeout(() => setMounted(true), 100);
-      return () => clearTimeout(timer);
-    }
-  }, [loaded]);
-
   const defaultScroll = useScroll();
-  const scrollYProgress = scrollProgress || defaultScroll.scrollYProgress;
+  const progress = scrollProgress || defaultScroll.scrollYProgress;
 
-  /* ── Stage 1: Name — center, focus-pull entrance, scale-fade exit ── */
-  const nameOpacity = useTransform(scrollYProgress, [0, 0.12, 0.22], [1, 1, 0]);
-  const nameScale = useTransform(scrollYProgress, [0, 0.22], [1, 0.96]);
+  /* ────────────────────────────────────────────────────────────────────
+   * 4-SCENE CHOREOGRAPHY
+   * 
+   * SCENE 01: Arrival (0.00 → 0.20)
+   * - Portrait establishes. Minimal text.
+   * 
+   * SCENE 02: Identity (0.20 → 0.50)
+   * - Name fades in and slightly scales down.
+   * 
+   * SCENE 03: Craft (0.50 → 0.85)
+   * - Name fades out.
+   * - Discipline and Statement slide in from sides.
+   * 
+   * SCENE 04: Resolution (0.85 → 1.00)
+   * - Craft text fades out.
+   * - Vignette intensifies.
+   * - Scroll CTA appears, leading into next section.
+   * ──────────────────────────────────────────────────────────────────── */
 
-  /* ── Stage 2: Discipline — left, horizontal approach ───────────── */
-  const discOpacity = useTransform(
-    scrollYProgress, [0.18, 0.26, 0.40, 0.46], [0, 1, 1, 0]
-  );
-  const discX = useTransform(
-    scrollYProgress, [0.18, 0.26, 0.40, 0.46], [-28, 0, 0, -20]
-  );
+  // Scene 01 / 02: Name Typography
+  // Fades in during 0.10->0.20, holds until 0.45, fades out 0.45->0.55
+  const nameOpacity = useTransform(progress, [0.10, 0.20, 0.45, 0.55], [0, 1, 1, 0]);
+  const nameScale = useTransform(progress, [0.10, 0.45], [1.05, 0.95]);
+  const nameBlur = useTransform(progress, [0.10, 0.20, 0.45, 0.55], [12, 0, 0, 12]);
 
-  /* ── Stage 3: Statement — right, counterweight horizontal ──────── */
-  const stmtOpacity = useTransform(
-    scrollYProgress, [0.42, 0.50, 0.64, 0.70], [0, 1, 1, 0]
-  );
-  const stmtX = useTransform(
-    scrollYProgress, [0.42, 0.50, 0.64, 0.70], [28, 0, 0, 20]
-  );
+  // Scene 03: Discipline (Left)
+  // Fades in 0.50->0.58, holds until 0.80, fades out 0.80->0.90
+  const discOpacity = useTransform(progress, [0.50, 0.58, 0.80, 0.90], [0, 1, 1, 0]);
+  const discX = useTransform(progress, [0.50, 0.58, 0.80, 0.90], [-40, 0, 0, -20]);
 
-  /* ── Stage 4: Scroll CTA — bottom, vertical fade ───────────────── */
-  const ctaOpacity = useTransform(
-    scrollYProgress, [0.70, 0.78, 0.92, 0.97], [0, 1, 1, 0]
-  );
-  const ctaY = useTransform(scrollYProgress, [0.70, 0.78], [16, 0]);
+  // Scene 03: Statement (Right)
+  // Fades in 0.52->0.60, holds until 0.82, fades out 0.82->0.92
+  const stmtOpacity = useTransform(progress, [0.52, 0.60, 0.82, 0.92], [0, 1, 1, 0]);
+  const stmtX = useTransform(progress, [0.52, 0.60, 0.82, 0.92], [40, 0, 0, 20]);
 
-  /* ── Reduced motion fallback ───────────────────────────────────── */
+  // Scene 04: Scroll CTA
+  // Fades in 0.85->0.92
+  const ctaOpacity = useTransform(progress, [0.85, 0.92], [0, 1]);
+
+  // Vignette mapping
+  // 0.0-0.5: soft vignette. 0.5-0.9: darkens to obscure canvas as we prepare for transition.
+  const vignetteOpacity = useTransform(progress, [0, 0.5, 0.9], [0.3, 0.4, 0.85]);
+
+  /* ── Reduced motion fallback ───────────────────────────────────────── */
   if (reducedMotion) {
     return (
-      <div className="pointer-events-none absolute inset-0 z-10">
-        <div className="sticky top-0 h-screen flex items-center justify-center">
+      <div className="pointer-events-none absolute inset-0 z-10 bg-[#0a0a0a]/50">
+        <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center">
-            <h1 className="font-archivo text-white tracking-tight">
+            <h1 className="font-archivo text-white tracking-[-0.04em]">
               <span className="block text-5xl md:text-7xl font-light text-white/85">
                 YEADHU
               </span>
@@ -132,7 +140,7 @@ export default function Overlay({
                 KRISHNA.
               </span>
             </h1>
-            <p className="text-sm font-space text-zinc-500 mt-4">
+            <p className="text-base font-space text-zinc-500 mt-6 tracking-wide">
               AI/ML & Full-Stack Engineering.
             </p>
           </div>
@@ -143,80 +151,95 @@ export default function Overlay({
 
   return (
     <div className="pointer-events-none absolute inset-0 z-10">
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
-        {/* ── Ambient index: top-left editorial mark ─────────────── */}
-        <div className="absolute top-8 left-8 md:left-12 z-20">
-          <span className="font-mono text-[9px] tracking-[0.2em] text-white/20 select-none">
-            YK · MMXXV
-          </span>
-        </div>
+      {/* ── Dynamic Vignette ─────────────────────────────────────── */}
+      <motion.div
+        className="absolute inset-0"
+        style={{
+          background: "radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,1) 100%)",
+          opacity: vignetteOpacity,
+          willChange: "opacity"
+        }}
+      />
 
-        {/* ── Stage 1: Name — center ─────────────────────────────── */}
-        <motion.div
-          style={{ opacity: nameOpacity, scale: nameScale }}
-          className="absolute inset-0 flex items-center justify-center"
-        >
-          <motion.div
-            initial={{ filter: "blur(24px)", opacity: 0 }}
-            animate={
-              mounted
-                ? { filter: "blur(0px)", opacity: 1 }
-                : { filter: "blur(24px)", opacity: 0 }
-            }
-            transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-            className="text-center"
-          >
-            <h1 className="font-archivo tracking-tight leading-[0.92]">
-              <span
-                className="block text-white/85 font-light"
-                style={{ fontSize: "clamp(3.2rem, 10vw, 8rem)" }}
-              >
-                YEADHU
-              </span>
-              <span
-                className="relative inline-block text-white font-bold"
-                style={{ fontSize: "clamp(3.2rem, 10vw, 8rem)" }}
-              >
-                KRISHNA.
-                <RoughUnderline visible={mounted} />
-              </span>
-            </h1>
-          </motion.div>
-        </motion.div>
-
-        {/* ── Stage 2: Discipline — left aligned ─────────────────── */}
-        <motion.div
-          style={{ opacity: discOpacity, x: discX }}
-          className="absolute left-8 md:left-16 top-1/2 -translate-y-1/2"
-        >
-          <p className="font-space text-[13px] md:text-base tracking-[0.08em] text-white/70 leading-relaxed">
-            AI/ML &<br />Full-Stack Engineering.
-          </p>
-        </motion.div>
-
-        {/* ── Stage 3: Statement — right aligned ─────────────────── */}
-        <motion.div
-          style={{ opacity: stmtOpacity, x: stmtX }}
-          className="absolute right-8 md:right-16 top-1/2 -translate-y-1/2 max-w-[260px] text-right"
-        >
-          <p className="font-space text-[12px] md:text-sm text-white/40 leading-[1.8]">
-            Building intelligent systems<br />
-            from neural architectures<br />
-            to scalable interfaces.
-          </p>
-        </motion.div>
-
-        {/* ── Stage 4: Scroll CTA — bottom center ────────────────── */}
-        <motion.div
-          style={{ opacity: ctaOpacity, y: ctaY }}
-          className="absolute inset-x-0 bottom-12 flex justify-center"
-        >
-          <ScrollCTA />
-        </motion.div>
-
-        {/* ── Film frame counter — bottom left ───────────────────── */}
-        <FrameCounter scrollProgress={scrollYProgress} />
+      {/* ── Ambient index: top-left editorial mark ─────────────── */}
+      <div className="absolute top-8 left-8 md:left-12 z-20">
+        <span className="font-mono text-[9px] tracking-[0.2em] text-white/20 select-none">
+          YK · MMXXV
+        </span>
       </div>
+
+      {/* ── Scene 02: Name — center ──────────────────────────────── */}
+      <motion.div
+        style={{
+          opacity: nameOpacity,
+          scale: nameScale,
+          filter: useTransform(nameBlur, (v) => `blur(${v}px)`),
+          willChange: "transform, opacity, filter",
+        }}
+        className="absolute inset-0 flex items-center justify-center z-10"
+      >
+        <div className="text-center select-none">
+          <h1 className="font-archivo tracking-[-0.04em] leading-[0.88]">
+            <span
+              className="block text-white/90 font-extralight"
+              style={{ fontSize: "clamp(3.5rem, 12vw, 10rem)" }}
+            >
+              YEADHU
+            </span>
+            <span
+              className="relative inline-block text-white font-black"
+              style={{ fontSize: "clamp(3.5rem, 12vw, 10rem)" }}
+            >
+              KRISHNA.
+              <RoughUnderline progress={progress} />
+            </span>
+          </h1>
+        </div>
+      </motion.div>
+
+      {/* ── Scene 03: Discipline — left aligned ──────────────────── */}
+      <motion.div
+        style={{
+          opacity: discOpacity,
+          x: discX,
+          willChange: "transform, opacity",
+        }}
+        className="absolute left-8 md:left-20 lg:left-28 top-1/2 -translate-y-1/2 z-20"
+      >
+        <p className="font-archivo text-2xl md:text-3xl lg:text-5xl font-light tracking-[-0.03em] text-white/85 leading-[1.1]">
+          AI/ML &<br />Full-Stack<br />Engineering.
+        </p>
+      </motion.div>
+
+      {/* ── Scene 03: Statement — right aligned ──────────────────── */}
+      <motion.div
+        style={{
+          opacity: stmtOpacity,
+          x: stmtX,
+          willChange: "transform, opacity",
+        }}
+        className="absolute right-8 md:right-20 lg:right-28 top-1/2 -translate-y-1/2 max-w-[200px] md:max-w-[280px] text-right z-20"
+      >
+        <p className="font-space text-xs md:text-sm lg:text-base text-white/50 leading-[2] tracking-wide">
+          Building intelligent systems<br />
+          from neural architectures<br />
+          to scalable interfaces.
+        </p>
+      </motion.div>
+
+      {/* ── Scene 04: Scroll CTA — bottom center ─────────────────── */}
+      <motion.div
+        style={{
+          opacity: ctaOpacity,
+          willChange: "opacity",
+        }}
+        className="absolute inset-x-0 bottom-12 flex justify-center z-20"
+      >
+        <ScrollCTA />
+      </motion.div>
+
+      {/* ── Film frame counter — bottom left ─────────────────────── */}
+      <FrameCounter scrollProgress={progress} />
     </div>
   );
 }

@@ -31,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${GeistSans.variable} ${GeistMono.variable} ${archivo.variable} ${spaceGrotesk.variable} font-sans antialiased bg-background text-text-primary min-h-screen`}
+        className={`${GeistSans.variable} ${GeistMono.variable} ${archivo.variable} ${spaceGrotesk.variable} font-sans antialiased bg-background text-text-primary min-h-screen overflow-x-hidden`}
       >
         <NoiseOverlay />
         <LenisProvider>

@@ -9,7 +9,7 @@ import Footer from "@/components/sections/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#0a0a0a] text-white selection:bg-blue-500/20 selection:text-white relative overflow-x-hidden">
+    <main className="min-h-screen bg-[#0a0a0a] text-white selection:bg-blue-500/20 selection:text-white relative">
       {/* Hero Scroll Sequence */}
       <ScrollyCanvas />
 
