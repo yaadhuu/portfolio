@@ -2,12 +2,12 @@
 
 /*
   LOADING STRATEGY CONFIRMATION:
-  - We define a FRAME_COUNT of 90.
+  - We define a FRAME_COUNT of 100.
   - Breakpoints decide the folder: mobile (<768px), tablet (<1024px), desktop (>=1024px).
   - We load frame 0 FIRST and wait for it. Once loaded, the canvas draws it and reveals the page (setLoaded(true)).
-  - After frame 0 loads, we DO NOT issue 89 image requests. Instead, a `useEffect` tracks the current frame index.
-  - As the frame index changes (via scroll), we compute a moving window (e.g. currentFrame - 10 to currentFrame + 10).
-  - We only instantiate `new Image()` and set `src` for frames within this window that haven't been loaded yet.
+  - After frame 0 loads, we DO NOT issue 100 image requests. Instead, a useEffect tracks the current frame index.
+  - As the frame index changes (via scroll), we compute a moving window (currentFrame - 10 to currentFrame + 10).
+  - We only instantiate new Image() and set src for frames within this window that haven't been loaded yet.
   - This ensures we never spam the network with 80+ requests, keeping the initial payload tiny and performance high.
 */
 
@@ -173,7 +173,7 @@ export default function ScrollyCanvas() {
         />
         {/* Subtle vignette */}
         <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.5)_100%)]" />
-        <Overlay scrollProgress={scrollYProgress} />
+        <Overlay scrollProgress={scrollYProgress} loaded={loaded} />
       </div>
     </div>
   );
