@@ -1,0 +1,54 @@
+
+|
+•   codex  Agent detected — installing non-interactively
+[?25l|
+o  Source: https://github.com/CloudAI-X/threejs-skills.git
+[?25h[?25l|
+•  Cloning repository…[1G[Jo  Cloning repository…[1G[JO  Cloning repository…[1G[J0  Cloning repository…[1G[J•  Cloning repository…[1G[Jo  Cloning repository…[1G[JO  Cloning repository…[1G[J0  Cloning repository…[1G[J•  Cloning repository….[1G[Jo  Cloning repository….[1G[JO  Cloning repository….[1G[J0  Cloning repository….[1G[J•  Cloning repository….[1G[Jo  Cloning repository….[1G[JO  Cloning repository….[1G[J0  Cloning repository….[1G[J•  Cloning repository…..[1G[Jo  Cloning repository…..[1G[JO  Cloning repository…..[1G[J0  Cloning repository…..[1G[J•  Cloning repository…..[1G[Jo  Cloning repository…..[1G[JO  Cloning repository…..[1G[J0  Cloning repository…..[1G[J•  Cloning repository…...[1G[Jo  Cloning repository…...[1G[JO  Cloning repository…...[1G[J0  Cloning repository…...[1G[J•  Cloning repository…...[1G[Jo  Cloning repository…...[1G[JO  Cloning repository…...[1G[J0  Cloning repository…...[1G[J•  Cloning repository…...[1G[Jo  Repository cloned
+[?25h[?25l|
+[1G[Jo  Found 13 skills
+[?25h|
+•  Selected 3 skills: threejs-interaction, threejs-react-three-fiber, threejs-shaders
+
+|
+o  Installation Summary -----------------------+
+|                                              |
+|  .\.agents\skills\threejs-interaction        |
+|    universal: Codex                          |
+|                                              |
+|  .\.agents\skills\threejs-react-three-fiber  |
+|    universal: Codex                          |
+|                                              |
+|  .\.agents\skills\threejs-shaders            |
+|    universal: Codex                          |
+|                                              |
++----------------------------------------------+
+|
+o  Security Risk Assessments -----------------------------------------------+
+|                                                                           |
+|                             Gen               Socket            Snyk      |
+|  threejs-interaction        Safe              0 alerts          Low Risk  |
+|  threejs-react-three-fiber  Safe              0 alerts          Low Risk  |
+|  threejs-shaders            Safe              0 alerts          Low Risk  |
+|                                                                           |
+|  Details: https://skills.sh/CloudAI-X/threejs-skills                      |
+|                                                                           |
++---------------------------------------------------------------------------+
+[?25l|
+[1G[Jo  Installation complete
+[?25h
+|
+o  Installed 3 skills -----------------------------+
+|                                                  |
+|  ✓ threejs-interaction (copied)                  |
+|    → .\.agents\skills\threejs-interaction        |
+|  ✓ threejs-react-three-fiber (copied)            |
+|    → .\.agents\skills\threejs-react-three-fiber  |
+|  ✓ threejs-shaders (copied)                      |
+|    → .\.agents\skills\threejs-shaders            |
+|                                                  |
++--------------------------------------------------+
+
+|
+—  Done!  Review skills before use; they run with full agent permissions.
+

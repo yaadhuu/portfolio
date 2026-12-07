@@ -1,0 +1,28 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "log": [
+    {
+      "scene": "fast down",
+      "seconds": 4.87
+    },
+    {
+      "scene": "fast up",
+      "seconds": 11.96
+    },
+    {
+      "scene": "rest",
+      "seconds": 17.43
+    }
+  ],
+  "frames": {
+    "count": 772,
+    "meanFps": 47.4,
+    "p95FrameMs": 33.3,
+    "framesOver50ms": 27,
+    "note": "Headless Chromium on the dev machine (dev build), while recording video, hardware GL (ANGLE D3D11, AMD Radeon integrated). Not a physical-device measurement."
+  },
+  "errors": []
+}

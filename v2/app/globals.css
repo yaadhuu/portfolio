@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0d0c0b;
+  --bg-2: #151311;
+  --fg: #efe9e1;
+  --fg-dim: #a39a8e;
+  --fg-mute: #6b645b;
+  --line: rgba(239, 233, 225, 0.12);
+  --accent: #f0a23c;
+  --ice: #7fd4ff;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--bg);
+  font-family: var(--font-satoshi), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes drip {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(300%); }
+}
+
+/* Scroll reveal (components/Reveal.tsx): displaced element snaps onto its site with overshoot */
+.reveal {
+  opacity: 0;
+  transform: translate3d(var(--rx, 0), var(--ry, 14px), 0) rotate(var(--rr, 0deg));
+  transition:
+    opacity 0.35s linear var(--d, 0ms),
+    transform 0.65s cubic-bezier(0.3, 1.45, 0.45, 1) var(--d, 0ms);
+}
+.reveal[data-in] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Page enter (app/template.tsx): a plane of graphite lifts off the new page */
+@keyframes curtain {
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(0 0 100% 0); }
+}
+@keyframes curtain-line {
+  0% { transform: scaleX(0); opacity: 1; }
+  45% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+.page-curtain {
+  animation: curtain 0.75s cubic-bezier(0.7, 0, 0.2, 1) 0.25s both;
+}
+.page-curtain > span {
+  animation: curtain-line 0.5s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+/* Thin plane grid behind page heads */
+.plane-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 70% 80% at 30% 40%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 30% 40%, #000 20%, transparent 75%);
+}
+
+/* Custom cursor hides the native one only while it is active */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  .page-curtain { display: none; }
+}
+
+.cursor-ring[data-hover] > span {
+  width: 56px;
+  height: 56px;
+  border-color: var(--fg);
+  background-color: rgba(239, 233, 225, 0.08);
+}

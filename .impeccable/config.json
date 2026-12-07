@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-07T19:10:37.930Z",
+        "reason": "user confirmed 2026-12-08: annnimate-starter-pack is set aside, not part of v3"
+      }
+    ]
+  }
+}

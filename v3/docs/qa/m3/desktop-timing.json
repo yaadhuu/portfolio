@@ -1,0 +1,84 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "log": [
+    {
+      "scene": "R1",
+      "seconds": 2.47
+    },
+    {
+      "scene": "R2",
+      "seconds": 3.79
+    },
+    {
+      "scene": "R3",
+      "seconds": 6.07
+    },
+    {
+      "scene": "R4",
+      "seconds": 9.78
+    },
+    {
+      "scene": "R5",
+      "seconds": 14.94
+    },
+    {
+      "scene": "R6",
+      "seconds": 18.6
+    },
+    {
+      "scene": "R7",
+      "seconds": 20.3
+    },
+    {
+      "scene": "R8",
+      "seconds": 23.89
+    },
+    {
+      "scene": "R9",
+      "seconds": 28.41
+    },
+    {
+      "scene": "R10",
+      "seconds": 31.77
+    },
+    {
+      "scene": "R11",
+      "seconds": 33.83
+    },
+    {
+      "scene": "R12",
+      "seconds": 36.99
+    },
+    {
+      "scene": "R13",
+      "seconds": 41.1
+    },
+    {
+      "scene": "R14",
+      "seconds": 45.44
+    },
+    {
+      "scene": "R14 open",
+      "seconds": 47.68
+    },
+    {
+      "scene": "R14 back",
+      "seconds": 49.95
+    },
+    {
+      "scene": "stills",
+      "seconds": 52.16
+    }
+  ],
+  "frames": {
+    "count": 1953,
+    "meanFps": 41.7,
+    "p95FrameMs": 33.4,
+    "framesOver50ms": 15,
+    "note": "Headless Chromium on the dev machine (dev build). Not a physical-device measurement."
+  },
+  "errors": []
+}

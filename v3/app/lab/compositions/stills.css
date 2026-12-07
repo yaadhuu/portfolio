@@ -1,0 +1,61 @@
+/* Hero stills: three compositions drawn at board scale with container units. */
+.still{container-type:inline-size;position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid #12121222;background:var(--sheet);color:var(--ink);padding:0 2.5cqw;display:flex;flex-direction:column}
+.still strong{font:600 24cqw/.8 var(--display);letter-spacing:-.045em;display:block;white-space:nowrap}
+.still small{font:500 max(9px,.95cqw)/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.still-nav{display:flex;justify-content:space-between;align-items:center;min-height:5.2cqw;border-bottom:1px solid #12121222;font:500 1.15cqw var(--body);position:relative;z-index:3}
+.still-art{position:relative;flex:1;isolation:isolate}
+.still-photo{position:absolute;overflow:clip}.still-photo img{object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.still-lede p{font:550 3cqw/1.08 var(--body);letter-spacing:-.02em;max-width:30ch;margin:0 0 .7cqw}
+.still-foot{display:flex;justify-content:space-between;align-items:end;gap:2cqw;border-top:1px solid #12121225;padding:1.3cqw 0 1.8cqw;position:relative;z-index:3}
+.still-tag{font:500 1.5cqw var(--body);white-space:nowrap}
+.still-index{display:block;max-width:80ch}
+
+/* A: overprint */
+.still-A .n1{position:absolute;left:-.4cqw;top:2.2cqw;z-index:1}
+.still-A .n2{position:absolute;left:-.4cqw;top:22.4cqw;z-index:3;color:var(--blue)}
+.still-A .still-foot{border-top:0;padding-top:0}
+.still-A .still-photo{z-index:2;right:2cqw;top:2.6cqw;width:43cqw;bottom:2.5cqw}
+.still-A .still-chapter{position:absolute;right:47cqw;top:2.6cqw;z-index:2}
+
+/* B: outer margin, ink ground */
+.still-B{background:#151514;color:var(--sheet);padding-right:0}
+.still-B .still-photo{right:0;top:0;bottom:0;width:41%}
+.still-B .still-nav,.still-B .still-foot{width:55%;border-color:#eeece62b}
+.still-B .still-nav{font-size:1.15cqw}.still-B .still-nav span{display:none}
+.still-B .n1,.still-B .n2{font-size:17cqw}.still-B .n2{color:#7d8ff0}
+.still-B .still-art{display:flex;flex-direction:column;justify-content:center;gap:1.2cqw}
+.still-B .still-foot{flex-direction:column;align-items:start;gap:1.4cqw}
+.still-B .still-lede p{max-width:24ch}
+
+/* C: index */
+.still-C .n1{font-size:20.6cqw;margin:1.6cqw 0 0 -.4cqw}
+.still-C .still-art{display:grid;grid-template-columns:5fr 7fr;gap:2.5cqw;padding:2cqw 0}
+.still-C .still-lede{align-self:end}
+.still-C .still-lede p{font-size:3.6cqw;max-width:15ch}
+.still-C .still-photo{position:relative;height:100%}
+
+@container (max-width:600px){
+  .still small{font-size:9px}
+}
+@media(max-width:700px){
+  .still{aspect-ratio:390/760;padding:0 5cqw}
+  .still-nav{min-height:13cqw;font-size:3.6cqw}.still-nav span{display:none}
+  .still strong{font-size:28cqw}
+  .still-lede p{font-size:7cqw;max-width:none}
+  .still-tag{font-size:4cqw}.still-foot{flex-direction:column;align-items:start;padding:3cqw 0 4cqw}
+  .still-A .n1{top:4cqw}.still-A .n2{bottom:-2cqw}.still-A .still-photo{left:22cqw;right:0;top:26cqw;bottom:22cqw;width:auto}
+  .still-A .still-chapter{top:22cqw}
+  .still-B{padding-right:5cqw}.still-B .still-photo{left:0;width:auto;top:13cqw;bottom:auto;height:62cqw;opacity:.9}
+  .still-B .still-nav,.still-B .still-foot{width:auto}.still-B .n1,.still-B .n2{font-size:28cqw}.still-B .still-art{justify-content:end;padding-bottom:3cqw}
+  .still-C .n1{font-size:24cqw;white-space:normal;line-height:.82}.still-C .still-art{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .still-C .still-lede{align-self:start;order:-1}.still-C .still-lede p{font-size:7cqw;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){.still-photo img{filter:none}}
+.still-side{display:flex;flex-direction:column;align-items:end;gap:1cqw;text-align:right}.still-side .still-index{max-width:34ch}
+@media(max-width:700px){.still-side{align-items:start;text-align:left}}
+@media(max-width:700px){
+  .still-A .n1{top:4cqw}.still-A .n2{top:27cqw;bottom:auto}
+  .still-A .still-photo{top:44cqw;bottom:4cqw;left:30cqw}
+  .still-A .still-chapter{right:0;left:auto;top:4cqw}
+  .still-B .still-nav{font-size:3.6cqw}
+}

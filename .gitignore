@@ -39,3 +39,16 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+.superpowers/
+
+# Local reference material: large scrapes, third-party kits, nested skill repos, QA recordings
+research/
+annnimate-starter-pack/
+agent-skills/
+ui-ux-pro-max-skill/
+skills/
+v3/docs/qa/**/*.webm
+v3/test-results/

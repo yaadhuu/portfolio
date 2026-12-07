@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@import "../styles/hero.css";
+@import "../styles/horizon.css";
+@import "../styles/exhibition.css";
+@import "../styles/motion.css";
+
+/* Colours are runtime variables: each section's data-theme repaints them on scroll (components/providers/Motion.tsx). */
+:root { --bg: #ffffff; --fg: #111111; --ac: #002fa7; }
+
+@theme inline {
+  --color-paper: var(--bg);
+  --color-ink: var(--fg);
+  --color-mute: color-mix(in srgb, var(--fg) 62%, var(--bg));
+  --color-accent: var(--ac);
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html { background: var(--bg); color: var(--fg); }
+body { font-family: var(--font-mono); }
+
+::selection { background: var(--color-accent); color: var(--color-paper); }
+
+:focus-visible { outline: 1px solid var(--color-accent); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ch, .fade-in, .hero-cue i { animation: none; }
+  .ch, .e-slot, .e-glyph { transition: none; }
+}

@@ -1,0 +1,15 @@
+@font-face {
+  font-family: "Barlow Condensed"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Sans 3"; font-style: normal; font-weight: 200 900; font-display: swap;
+  src: url("@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2") format("woff2");
+}
+.press-design {
+  --sheet:#f7f8f5; --ink:#131627; --blue:#233abb; --slate:#525969;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Source Sans 3","Segoe UI",sans-serif;
+  --column-gap:clamp(1.5rem,4vw,4.5rem);
+  background:var(--sheet); color:var(--ink); font:400 1.125rem/1.45 var(--body);
+}

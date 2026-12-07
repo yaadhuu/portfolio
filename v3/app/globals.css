@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+/* Paper and ink everywhere, including overscroll and pages outside the home shell. */
+body {
+  background: #eeece6;
+  color: #121212;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+}
+
+/* R14 page transition (React <ViewTransition>): the new page wipes up over the old; a project's title and cover morph into the case study. */
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:vt-wipe .6s cubic-bezier(.65,0,.35,1) both}
+@keyframes vt-wipe{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+::view-transition-group(.morph){animation-duration:1s;animation-timing-function:cubic-bezier(.65,0,.35,1);z-index:2}
+::view-transition-image-pair(.morph){animation-name:vt-soften}
+@keyframes vt-soften{40%{filter:blur(3px)}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),::view-transition-image-pair(*){animation:none!important}}

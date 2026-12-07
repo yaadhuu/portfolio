@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portfolio-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "v4-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "v4", "run", "dev"],
+      "port": 3200
+    }
+  ]
+}

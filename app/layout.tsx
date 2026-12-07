@@ -1,44 +1,13 @@
 import type { Metadata } from "next";
-import "./globals.css";
-import LenisProvider from "@/components/layout/LenisProvider";
-import NoiseOverlay from "@/components/ui/NoiseOverlay";
-import Navbar from "@/components/layout/Navbar";
-
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { Archivo, Space_Grotesk } from "next/font/google";
-
-const archivo = Archivo({
-  subsets: ["latin"],
-  variable: "--font-archivo",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space",
-});
-
+import { Archivo } from "next/font/google";
+import "./globals.css";
+const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", display: "swap" });
 export const metadata: Metadata = {
-  title: "Yeadhu Krishna \u2014 Software Engineer",
-  description: "Building performance-driven digital experiences. Portfolio of Yeadhu Krishna.",
+ title: "Yeadhu Krishna — Engineering is art",
+ description: "Software, machine learning, and creative experiments by Yeadhu Krishna. Explore Dithering Web, Lyra, and DevOS.",
 };
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en" className="dark">
-      <body
-        className={`${GeistSans.variable} ${GeistMono.variable} ${archivo.variable} ${spaceGrotesk.variable} font-sans antialiased bg-background text-text-primary min-h-screen overflow-x-hidden`}
-      >
-        <NoiseOverlay />
-        <LenisProvider>
-          <Navbar />
-          {children}
-        </LenisProvider>
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+ return <html lang="en"><body className={`${GeistSans.variable} ${GeistMono.variable} ${archivo.variable}`}>{children}</body></html>;
 }

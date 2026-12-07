@@ -36,7 +36,15 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": [
-    "node_modules"
+  "exclude": ["v3",
+    "node_modules",
+    "v2",
+    "agent-skills",
+    "skills",
+    "ui-ux-pro-max-skill",
+    "research",
+    ".agents",
+    ".claude"
   ]
 }
+

@@ -1,0 +1,85 @@
+
+|
+•   codex  Agent detected — installing non-interactively
+[?25l|
+o  Source: https://github.com/greensock/gsap-skills.git
+[?25h[?25l|
+•  Cloning repository…[1G[Jo  Cloning repository…[1G[JO  Cloning repository…[1G[J0  Cloning repository…[1G[J•  Cloning repository…[1G[Jo  Cloning repository…[1G[JO  Cloning repository…[1G[J0  Cloning repository…[1G[J•  Cloning repository….[1G[Jo  Cloning repository….[1G[JO  Cloning repository….[1G[J0  Cloning repository….[1G[J•  Cloning repository….[1G[Jo  Cloning repository….[1G[JO  Cloning repository….[1G[J0  Cloning repository….[1G[J•  Cloning repository…..[1G[Jo  Cloning repository…..[1G[JO  Cloning repository…..[1G[J0  Cloning repository…..[1G[J•  Cloning repository…..[1G[Jo  Cloning repository…..[1G[JO  Cloning repository…..[1G[J0  Cloning repository…..[1G[J•  Cloning repository…...[1G[Jo  Repository cloned
+[?25h[?25l|
+[1G[Jo  Found 8 skills
+[?25h|
+•  Selected 7 skills: gsap-core, gsap-performance, gsap-plugins, gsap-react, gsap-scrolltrigger, gsap-timeline, gsap-utils
+
+|
+o  Installation Summary ----------------+
+|                                       |
+|  .\.agents\skills\gsap-core           |
+|    universal: Codex                   |
+|    overwrites: Codex                  |
+|                                       |
+|  .\.agents\skills\gsap-performance    |
+|    universal: Codex                   |
+|    overwrites: Codex                  |
+|                                       |
+|  .\.agents\skills\gsap-plugins        |
+|    universal: Codex                   |
+|    overwrites: Codex                  |
+|                                       |
+|  .\.agents\skills\gsap-react          |
+|    universal: Codex                   |
+|    overwrites: Codex                  |
+|                                       |
+|  .\.agents\skills\gsap-scrolltrigger  |
+|    universal: Codex                   |
+|    overwrites: Codex                  |
+|                                       |
+|  .\.agents\skills\gsap-timeline       |
+|    universal: Codex                   |
+|    overwrites: Codex                  |
+|                                       |
+|  .\.agents\skills\gsap-utils          |
+|    universal: Codex                   |
+|    overwrites: Codex                  |
+|                                       |
++---------------------------------------+
+|
+o  Security Risk Assessments ----------------------------------------+
+|                                                                    |
+|                      Gen               Socket            Snyk      |
+|  gsap-core           Safe              0 alerts          Low Risk  |
+|  gsap-performance    Safe              0 alerts          Low Risk  |
+|  gsap-plugins        Safe              0 alerts          Low Risk  |
+|  gsap-react          Safe              0 alerts          Low Risk  |
+|  gsap-scrolltrigger  Safe              0 alerts          Low Risk  |
+|  gsap-timeline       Safe              0 alerts          Low Risk  |
+|  gsap-utils          Safe              0 alerts          Low Risk  |
+|                                                                    |
+|  Details: https://skills.sh/greensock/gsap-skills                  |
+|                                                                    |
++--------------------------------------------------------------------+
+[?25l|
+[1G[Jo  Installation complete
+[?25h
+|
+o  Installed 7 skills ----------------------+
+|                                           |
+|  ✓ gsap-core (copied)                     |
+|    → .\.agents\skills\gsap-core           |
+|  ✓ gsap-performance (copied)              |
+|    → .\.agents\skills\gsap-performance    |
+|  ✓ gsap-plugins (copied)                  |
+|    → .\.agents\skills\gsap-plugins        |
+|  ✓ gsap-react (copied)                    |
+|    → .\.agents\skills\gsap-react          |
+|  ✓ gsap-scrolltrigger (copied)            |
+|    → .\.agents\skills\gsap-scrolltrigger  |
+|  ✓ gsap-timeline (copied)                 |
+|    → .\.agents\skills\gsap-timeline       |
+|  ✓ gsap-utils (copied)                    |
+|    → .\.agents\skills\gsap-utils          |
+|                                           |
++-------------------------------------------+
+
+|
+—  Done!  Review skills before use; they run with full agent permissions.
+

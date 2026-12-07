@@ -1,0 +1,46 @@
+
+|
+•   codex  Agent detected — installing non-interactively
+[?25l|
+o  Source: https://github.com/vercel-labs/agent-skills.git
+[?25h[?25l|
+•  Fetching skills…[1G[Jo  Fetching skills…[1G[JO  Fetching skills…[1G[J0  Fetching skills…[1G[J•  Fetching skills…[1G[Jo  Fetching skills…[1G[JO  Fetching skills…[1G[J0  Fetching skills…[1G[J•  Fetching skills….[1G[Jo  Fetching skills….[1G[JO  Fetching skills….[1G[J0  Fetching skills….[1G[J•  Fetching skills….[1G[Jo  Fetching skills….[1G[JO  Fetching skills….[1G[J0  Fetching skills….[1G[J•  Fetching skills…..[1G[Jo  Fetching skills…..[1G[JO  Fetching skills…..[1G[J0  Fetching skills…..[1G[J•  Fetching skills…..[1G[Jo  Fetching skills…..[1G[JO  Fetching skills…..[1G[J0  Fetching skills…..[1G[J•  Fetching skills…...[1G[Jo  Fetching skills…...[1G[JO  Fetching skills…...[1G[J0  Fetching skills…...[1G[J•  Fetching skills…...[1G[Jo  Fetching skills…...[1G[JO  Fetching skills…...[1G[J0  Fetching skills…...[1G[Jo  Found 9 skills
+[?25h|
+•  Selected 2 skills: vercel-react-best-practices, web-design-guidelines
+
+|
+o  Installation Summary -------------------------+
+|                                                |
+|  .\.agents\skills\vercel-react-best-practices  |
+|    universal: Codex                            |
+|                                                |
+|  .\.agents\skills\web-design-guidelines        |
+|    universal: Codex                            |
+|                                                |
++------------------------------------------------+
+|
+o  Security Risk Assessments -------------------------------------------------+
+|                                                                             |
+|                               Gen               Socket            Snyk      |
+|  vercel-react-best-practices  Safe              0 alerts          Low Risk  |
+|  web-design-guidelines        Safe              0 alerts          Low Risk  |
+|                                                                             |
+|  Details: https://skills.sh/vercel-labs/agent-skills                        |
+|                                                                             |
++-----------------------------------------------------------------------------+
+[?25l|
+[1G[Jo  Installation complete
+[?25h
+|
+o  Installed 2 skills -------------------------------+
+|                                                    |
+|  ✓ vercel-react-best-practices (copied)            |
+|    → .\.agents\skills\vercel-react-best-practices  |
+|  ✓ web-design-guidelines (copied)                  |
+|    → .\.agents\skills\web-design-guidelines        |
+|                                                    |
++----------------------------------------------------+
+
+|
+—  Done!  Review skills before use; they run with full agent permissions.
+

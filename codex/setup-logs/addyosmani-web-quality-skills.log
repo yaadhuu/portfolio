@@ -1,0 +1,48 @@
+
+|
+•   codex  Agent detected — installing non-interactively
+[?25l|
+o  Source: https://github.com/addyosmani/web-quality-skills.git
+[?25h[?25l|
+•  Cloning repository…[1G[Jo  Cloning repository…[1G[JO  Cloning repository…[1G[J0  Cloning repository…[1G[J•  Cloning repository…[1G[Jo  Cloning repository…[1G[JO  Cloning repository…[1G[J0  Cloning repository…[1G[J•  Cloning repository….[1G[Jo  Cloning repository….[1G[JO  Cloning repository….[1G[J0  Cloning repository….[1G[J•  Cloning repository….[1G[Jo  Cloning repository….[1G[JO  Cloning repository….[1G[J0  Cloning repository….[1G[J•  Cloning repository…..[1G[Jo  Cloning repository…..[1G[JO  Cloning repository…..[1G[Jo  Repository cloned
+[?25h[?25l|
+[1G[Jo  Found 6 skills
+[?25h|
+•  Selected 2 skills: accessibility, web-quality-audit
+
+|
+o  Installation Summary ---------------+
+|                                      |
+|  .\.agents\skills\accessibility      |
+|    universal: Codex                  |
+|                                      |
+|  .\.agents\skills\web-quality-audit  |
+|    universal: Codex                  |
+|                                      |
++--------------------------------------+
+|
+o  Security Risk Assessments ---------------------------------------+
+|                                                                   |
+|                     Gen               Socket            Snyk      |
+|  accessibility      Safe              0 alerts          Low Risk  |
+|  web-quality-audit  Safe              0 alerts          Low Risk  |
+|                                                                   |
+|  Details: https://skills.sh/addyosmani/web-quality-skills         |
+|                                                                   |
++-------------------------------------------------------------------+
+[?25l|
+[1G[Jo  Installation complete
+[?25h
+|
+o  Installed 2 skills ---------------------+
+|                                          |
+|  ✓ accessibility (copied)                |
+|    → .\.agents\skills\accessibility      |
+|  ✓ web-quality-audit (copied)            |
+|    → .\.agents\skills\web-quality-audit  |
+|                                          |
++------------------------------------------+
+
+|
+—  Done!  Review skills before use; they run with full agent permissions.
+

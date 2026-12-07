@@ -1,0 +1,48 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "log": [
+    {
+      "scene": "hero",
+      "seconds": 4.97
+    },
+    {
+      "scene": "interests",
+      "seconds": 8.8
+    },
+    {
+      "scene": "work",
+      "seconds": 13.61
+    },
+    {
+      "scene": "trueflood",
+      "seconds": 18.75
+    },
+    {
+      "scene": "contact",
+      "seconds": 32.68
+    },
+    {
+      "scene": "footer",
+      "seconds": 35.41
+    },
+    {
+      "scene": "E back",
+      "seconds": 35.49
+    },
+    {
+      "scene": "back up",
+      "seconds": 37.71
+    }
+  ],
+  "frames": {
+    "count": 2029,
+    "meanFps": 56.4,
+    "p95FrameMs": 16.8,
+    "framesOver50ms": 14,
+    "note": "Headless Chromium on the dev machine (dev build), while recording video, hardware GL (ANGLE D3D11, AMD Radeon integrated). Not a physical-device measurement."
+  },
+  "errors": []
+}

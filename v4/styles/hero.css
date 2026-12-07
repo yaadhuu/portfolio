@@ -1,0 +1,25 @@
+/* Hero: letters rise on load (ported from v3), UI fades in after. */
+.hero .line { overflow: clip; overflow-clip-margin: .2em; padding-bottom: .04em; }
+.ch {
+  display: inline-block;
+  animation: rise .8s cubic-bezier(.16, 1, .3, 1) calc(250ms + var(--i) * 35ms) both;
+  /* Leaving hover: the style lingers ~.35s before snapping back, so a sweep leaves a trail. */
+  transition: font-style .7s allow-discrete, translate .6s cubic-bezier(.16, 1, .3, 1);
+}
+.ch:hover { font-style: italic; translate: 0 -.04em; transition-duration: 0s, .2s; }
+.line.italic .ch:hover { font-style: normal; }
+@keyframes rise { from { transform: translateY(110%); } }
+
+/* The e: its slot opens from zero width on first scroll, then the glyph rises into it. */
+.e-slot { display: inline-grid; grid-template-columns: 0fr; transition: grid-template-columns .6s cubic-bezier(.16, 1, .3, 1); }
+.e-clip { min-width: 0; overflow: clip; overflow-clip-margin: .1em; }
+.e-glyph { display: inline-block; translate: 0 110%; transition: translate .6s cubic-bezier(.16, 1, .3, 1) .08s; }
+[data-e="true"] .e-slot { grid-template-columns: 1fr; }
+[data-e="true"] .e-glyph { translate: 0 0; }
+
+.fade-in { animation: fade .6s ease 1s both; }
+@keyframes fade { from { opacity: 0; } }
+
+.hero-cue { display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+.hero-cue i { width: 1px; height: 28px; background: currentColor; transform-origin: 50% 0; animation: cue 2s cubic-bezier(.65, 0, .35, 1) infinite; }
+@keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: 50% 0; } 50.1% { transform-origin: 50% 100%; } 100% { transform: scaleY(0); transform-origin: 50% 100%; } }

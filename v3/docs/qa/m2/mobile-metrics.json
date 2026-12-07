@@ -1,0 +1,21 @@
+{
+  "conditions": "Production localhost, cold cache, Chromium iPhone 13 emulation, 4x CPU, 150ms latency, 1.6Mbps down. One load per mode.",
+  "samples": [
+    {
+      "reducedMotion": "no-preference",
+      "lcp": 1364,
+      "cls": 0,
+      "width": 390,
+      "scriptsKB": 331,
+      "qaInProduction": false
+    },
+    {
+      "reducedMotion": "reduce",
+      "lcp": 728,
+      "cls": 0,
+      "width": 390,
+      "scriptsKB": 198,
+      "qaInProduction": false
+    }
+  ]
+}
