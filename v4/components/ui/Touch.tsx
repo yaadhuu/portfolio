@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Radiance from "@/components/ui/Radiance";
 
 /*
   Footer signature. The two hands from the Creation of Adam (dithered, public/adam) slide in
@@ -10,6 +11,7 @@ import { useEffect, useRef } from "react";
 */
 export default function Touch() {
   const ref = useRef<HTMLDivElement>(null);
+  const power = useRef(0); // light behind the hands: 0.15 of approach, full on touch
 
   useEffect(() => {
     const el = ref.current!;
@@ -22,6 +24,7 @@ export default function Touch() {
       const t = reduced ? 1 : Math.min(1, Math.max(0, (innerHeight - r.top) / (r.height + innerHeight * 0.12)));
       el.style.setProperty("--t", (1 - Math.pow(1 - t, 3)).toFixed(4));
       if (t > 0.97) el.dataset.touched = "true";
+      power.current = el.dataset.touched ? 1 : t * 0.18;
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
@@ -32,6 +35,7 @@ export default function Touch() {
 
   return (
     <div ref={ref} className="touch" aria-label="Engineering is Art.">
+      <Radiance power={power} />
       <div className="touch-hands" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element -- 1-bit art: pixelated scaling, no optimiser resampling */}
         <img src="/adam/left.png" alt="" width={624} height={400} className="touch-hand touch-left" />

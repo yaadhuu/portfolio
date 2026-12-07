@@ -21,30 +21,11 @@ export type Project = {
   letGo?: string[];
   results: Metric[];
   honest?: string; // the unflattering number, said plainly
+  status?: string; // set while a project is still being built
+  pipeline: { step: string; detail: string }[]; // the interactive "how it works" walk-through
 };
 
 export const projects: Project[] = [
-  {
-    slug: "bliss",
-    title: "Bliss",
-    tagline: "See what your images mean.",
-    kind: "Semantic photo search, 3D",
-    role: "Team of four, hackathon build",
-    team: "Anand Raja, Hrishi Koushal, Midhun Raj J",
-    stack: ["Next.js", "TypeScript", "react-three-fiber", "Supabase pgvector", "Gemma 4", "SigLIP"],
-    links: { code: "https://github.com/yaadhuu/bliss", live: "https://bliss-cmmx.onrender.com/" },
-    metric: { value: "1st", label: "MLH Hack Day Amaravati" },
-    problem: "Photo libraries are searched by date and filename. People remember what was in the picture.",
-    built: [
-      "A 3D galaxy of photos grouped by meaning, from 768-dimension embeddings in pgvector.",
-      "Plain-words search that shows why a photo matched, with the matching area highlighted.",
-      "Naming people, and sharing a galaxy by QR code without an account, behind per-user row level security.",
-    ],
-    results: [
-      { value: "92.8%", label: "match accuracy on 69 hand-checked images" },
-      { value: "1st", label: "place, MLH Hack Day Amaravati" },
-    ],
-  },
   {
     slug: "trueflood",
     title: "TrueFlood",
@@ -67,6 +48,46 @@ export const projects: Project[] = [
       { value: "0.85", label: "F1 of the persistence baseline it beats" },
     ],
     honest: "On the demo-data track the forest loses to persistence, 0.46 against 0.71 macro-F1.",
+    pipeline: [
+      { step: "Sense", detail: "ESP32 nodes (simulated) publish water level, rainfall and pressure over MQTT every few seconds." },
+      { step: "Store", detail: "A Flask REST service validates readings and writes them to SQLite with timestamps per node." },
+      { step: "Forecast", detail: "A Random Forest trained on 19 years of USGS data predicts flood risk two days ahead." },
+      { step: "Decide", detail: "Alert levels come from clear rule-based thresholds. The forecast advises; it never fires an alarm alone." },
+      { step: "Alert", detail: "Every alert states its reason and goes out on WhatsApp, with SMS as the fallback." },
+      { step: "Watch", detail: "Data-drift checks flag when live readings stop looking like the training data. 38 tests run in CI." },
+    ],
+  },
+  {
+    slug: "supportlens",
+    title: "SupportLens Copilot",
+    tagline: "Support answers that show their evidence.",
+    kind: "LLM support copilot, tool calling",
+    role: "Solo, in progress",
+    status: "In progress",
+    stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "ChromaDB", "Groq", "LangGraph", "Docker"],
+    links: {},
+    metric: { value: "6", label: "stage evidence trail per ticket" },
+    problem: "Support copilots draft confident replies with no trail behind them. An agent cannot check a refund decision it cannot trace.",
+    built: [
+      "A FastAPI and PostgreSQL backend that models customers, orders and tickets with SQLAlchemy.",
+      "Policy documents chunked and indexed in ChromaDB, so every recommendation can quote the passage it relies on.",
+      "LLM tool calling over Groq: the model looks up records and policies itself, then extracts a structured recommendation.",
+      "A rules layer and an evidence trail for each ticket: records consulted, passages used, tools run, rules applied, what is missing.",
+      "Consequential actions, such as refunds, wait for a human to approve. With thin evidence the copilot abstains or escalates.",
+    ],
+    results: [
+      { value: "25–30", label: "case evaluation set, planned" },
+      { value: "100%", label: "of refunds routed through human approval" },
+    ],
+    honest: "Still being built: retrieval and the data layer work; the evidence engine, evaluation set and deployment are next. No accuracy numbers are claimed yet.",
+    pipeline: [
+      { step: "Ticket", detail: "A customer message arrives and is parsed into intent, entities and urgency." },
+      { step: "Look up", detail: "The model calls tools to fetch the customer, their orders and payment history from PostgreSQL." },
+      { step: "Retrieve", detail: "Relevant policy passages are pulled from ChromaDB with sentence-transformer embeddings." },
+      { step: "Reason", detail: "Rules and the LLM combine the evidence into one recommendation, with missing evidence listed." },
+      { step: "Approve", detail: "Refunds and other consequential actions wait for a human. Weak evidence means abstain or escalate." },
+      { step: "Trace", detail: "Every step is stored as an evidence trail, so any decision can be audited later." },
+    ],
   },
   {
     slug: "studymind-ai",
@@ -86,6 +107,14 @@ export const projects: Project[] = [
     results: [
       { value: "33", label: "question evaluation set, recall@3 and MRR" },
       { value: "12", label: "automated tests in CI" },
+    ],
+    pipeline: [
+      { step: "Chunk", detail: "PDF pages are split into 500-character chunks, keeping the page number with each one." },
+      { step: "Embed", detail: "Chunks are embedded with a Hugging Face MiniLM model and stored in ChromaDB." },
+      { step: "Retrieve", detail: "Vector search and BM25 keyword search run side by side and are merged by reciprocal rank fusion." },
+      { step: "Ground", detail: "The top three chunks go to Llama 3.3 with a prompt that only allows answers from them." },
+      { step: "Cite", detail: "Answers carry the page they came from, so a student can open the PDF and check." },
+      { step: "Measure", detail: "Retrieval is scored with recall@3 and MRR on a 33-question evaluation set." },
     ],
   },
   {
@@ -108,6 +137,42 @@ export const projects: Project[] = [
       { value: "0.67", label: "precision" },
     ],
     honest: "0.53 F1 is a working first model, not a solved problem.",
+    pipeline: [
+      { step: "Listen", detail: "A piano recording is loaded with Librosa and resampled." },
+      { step: "Transform", detail: "Audio becomes an 84-bin Constant-Q spectrogram, a picture of pitch over time." },
+      { step: "See", detail: "CNN layers learn the shapes notes make in the spectrogram." },
+      { step: "Remember", detail: "A bidirectional LSTM reads the frames before and after, so held notes stay held." },
+      { step: "Focus", detail: "Attention weights the moments that matter most for each prediction." },
+      { step: "Transcribe", detail: "The model outputs which of the 88 keys sound in each frame, written out as MIDI." },
+    ],
+  },
+  {
+    slug: "bliss",
+    title: "Bliss",
+    tagline: "See what your images mean.",
+    kind: "Semantic photo search, 3D",
+    role: "Team of four, hackathon build",
+    team: "Anand Raja, Hrishi Koushal, Midhun Raj J",
+    stack: ["Next.js", "TypeScript", "react-three-fiber", "Supabase pgvector", "Gemma 4", "SigLIP"],
+    links: { code: "https://github.com/yaadhuu/bliss", live: "https://bliss-cmmx.onrender.com/" },
+    metric: { value: "1st", label: "MLH Hack Day Amaravati" },
+    problem: "Photo libraries are searched by date and filename. People remember what was in the picture.",
+    built: [
+      "A 3D galaxy of photos grouped by meaning, from 768-dimension embeddings in pgvector.",
+      "Plain-words search that shows why a photo matched, with the matching area highlighted.",
+      "Naming people, and sharing a galaxy by QR code without an account, behind per-user row level security.",
+    ],
+    results: [
+      { value: "92.8%", label: "match accuracy on 69 hand-checked images" },
+      { value: "1st", label: "place, MLH Hack Day Amaravati" },
+    ],
+    pipeline: [
+      { step: "Ingest", detail: "Photos upload to Supabase storage; each is embedded once with SigLIP into a 768-dimension vector." },
+      { step: "Index", detail: "Vectors live in Postgres with pgvector, behind row level security so every library stays private." },
+      { step: "Map", detail: "Embeddings are projected to 3D and grouped, so similar photos sit together in the galaxy." },
+      { step: "Search", detail: "A plain-words query is embedded the same way and matched by cosine similarity." },
+      { step: "Explain", detail: "The match shows where the model looked, so a result can be checked rather than trusted." },
+    ],
   },
 ];
 

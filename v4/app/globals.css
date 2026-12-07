@@ -3,6 +3,7 @@
 @import "../styles/horizon.css";
 @import "../styles/exhibition.css";
 @import "../styles/motion.css";
+@import "../styles/sections.css";
 
 /* Colours are runtime variables: each section's data-theme repaints them on scroll (components/providers/Motion.tsx). */
 :root { --bg: #ffffff; --fg: #111111; --ac: #002fa7; }
@@ -14,10 +15,13 @@
   --color-accent: var(--ac);
   --font-serif: var(--font-instrument), Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
 }
 
 html { background: var(--bg); color: var(--fg); }
-body { font-family: var(--font-mono); }
+body { font-family: var(--font-sans); }
+/* Small uppercase labels are set in mono; every label in the system uses one of these two trackings. */
+[class*="tracking-[0.08em]"], [class*="tracking-[0.12em]"] { font-family: var(--font-mono); }
 
 ::selection { background: var(--color-accent); color: var(--color-paper); }
 
@@ -26,4 +30,10 @@ body { font-family: var(--font-mono); }
 @media (prefers-reduced-motion: reduce) {
   .ch, .fade-in, .hero-cue i { animation: none; }
   .ch, .e-slot, .e-glyph { transition: none; }
+}
+
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .verb-pill { display: none !important; }
 }

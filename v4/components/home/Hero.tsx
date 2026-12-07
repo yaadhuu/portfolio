@@ -37,11 +37,7 @@ export default function Hero() {
   }, []);
 
   const [first, ...rest] = person.name; // "Y" + the e-slot + "adhu Krishna"
-  const meta = [
-    { k: "now", v: person.now },
-    { k: "based", v: `${person.location}${time ? `, ${time} IST` : ""}` },
-    { k: "study", v: person.study },
-  ];
+  const meta = [person.school, `${person.location}${time ? ` · ${time} IST` : ""}`, person.availability];
 
   return (
     <header data-theme="#ffffff #111111 #002fa7" data-e={scrolled} className="hero relative z-10 flex h-svh min-h-[600px] flex-col px-[2.5vw] pb-[3vh] pt-5">
@@ -56,7 +52,7 @@ export default function Hero() {
       </nav>
 
       <div className="flex flex-1 flex-col items-center justify-center text-center">
-        <h1 aria-label={`Hi, I'm ${person.display}, ${person.role}`} className="font-serif leading-[0.9] tracking-[-0.02em]">
+        <h1 aria-label={`Hi, I'm ${person.display}. ${person.statement}`} className="font-serif leading-[0.9] tracking-[-0.02em]">
           <span aria-hidden="true" className="line block text-[clamp(26px,3.6vw,64px)] italic text-mute">
             <Letters text="Hi, I’m" from={0} />
           </span>
@@ -66,18 +62,21 @@ export default function Hero() {
             <Letters text={rest.join("")} from={5} />
           </span>
         </h1>
-        <p className="fade-in mt-[3vh] font-serif text-[clamp(26px,2.8vw,44px)] italic leading-none text-accent">{person.role}</p>
-        <p className="fade-in mt-5 max-w-[46ch] text-[14px] leading-relaxed text-ink/75">{person.tagline}</p>
+        <p className="fade-in mt-[3.5vh] font-serif text-[clamp(26px,2.8vw,46px)] italic leading-none text-accent">{person.statement}</p>
+        <p className="fade-in mt-5 max-w-[52ch] text-[15px] leading-relaxed text-ink/70">{person.tagline}</p>
+        <div className="fade-in mt-8 flex flex-wrap justify-center gap-3 text-[12px] uppercase tracking-[0.08em]">
+          <a href="#work" className="inline-flex min-h-11 items-center bg-ink px-5 text-paper transition-colors hover:bg-accent">See the work</a>
+          <a href="/resume" className="inline-flex min-h-11 items-center border border-ink/20 px-5 transition-colors hover:border-ink">Resume</a>
+        </div>
       </div>
 
-      <dl className="fade-in grid gap-3 text-[12px] uppercase tracking-[0.08em] sm:grid-cols-3">
+      <ul className="fade-in grid gap-2 text-[12px] uppercase tracking-[0.08em] text-mute sm:grid-cols-3">
         {meta.map((m, i) => (
-          <div key={m.k} className={`flex gap-2 ${i === 1 ? "sm:justify-center" : i === 2 ? "sm:justify-end" : ""}`}>
-            <dt className="text-mute">({m.k})</dt>
-            <dd>{m.v}</dd>
-          </div>
+          <li key={i} className={i === 1 ? "sm:text-center" : i === 2 ? "sm:text-right" : ""}>
+            {i === 2 && <i className="mr-2 inline-block h-1.5 w-1.5 translate-y-[-1px] rounded-full bg-[#1f9d55] align-middle" aria-hidden="true" />}{m}
+          </li>
         ))}
-      </dl>
+      </ul>
     </header>
   );
 }

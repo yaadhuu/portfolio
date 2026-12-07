@@ -8,7 +8,7 @@ export default function Contact() {
       <hr className="border-ink/15" />
       <p className="mt-[10vh] text-[12px] uppercase tracking-[0.12em] text-mute">(contact)</p>
       <p data-reveal className="mt-6 max-w-[20ch] font-serif text-[clamp(36px,4.4vw,72px)] leading-[0.95]">
-        Hiring an AI engineer for 2027? <span className="italic text-accent">I’d like to hear about it.</span>
+        Hiring for machine learning or software in 2027? <span className="italic text-accent">I’d like to hear about it.</span>
       </p>
       <a href={`mailto:${person.email}`} data-verb="Say hi" className="mt-8 inline-flex min-h-11 items-center text-[14px] hover:text-accent">{person.email} →</a>
 

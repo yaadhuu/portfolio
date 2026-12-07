@@ -1,0 +1,48 @@
+/* Capabilities: visuals crossfade; each one animates only while shown. */
+.cap-visual { opacity: 0; scale: .985; transition: opacity .6s ease, scale .8s cubic-bezier(.16, 1, .3, 1); }
+.cap-visual[data-on="true"] { opacity: 1; scale: 1; }
+.cap-visual:not([data-on="true"]) * { animation-play-state: paused !important; }
+
+.rag-hit { animation: rag-hit 3.2s ease-in-out infinite; }
+@keyframes rag-hit { 0%, 30% { fill: #fff; stroke: #cfcfca; } 45%, 85% { fill: rgba(0, 47, 167, .18); stroke: #002fa7; } 100% { fill: #fff; stroke: #cfcfca; } }
+.rag-dot { offset-path: path("M70 150 H360"); animation: travel 3.2s cubic-bezier(.65, 0, .35, 1) infinite; }
+.svc-dot { offset-path: path("M70 90 H330"); animation: travel 2.4s cubic-bezier(.65, 0, .35, 1) infinite alternate; }
+@keyframes travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+
+.fc-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 4s cubic-bezier(.65, 0, .35, 1) infinite; }
+.fc-late { stroke-dasharray: .012 .018; animation-name: draw-late; }
+.fc-band { animation: band 4s ease infinite; }
+@keyframes draw { 0% { stroke-dashoffset: 1; } 45%, 100% { stroke-dashoffset: 0; } }
+@keyframes draw-late { 0%, 45% { opacity: 0; } 60%, 100% { opacity: 1; } }
+@keyframes band { 0%, 50% { opacity: 0; } 70%, 100% { opacity: 1; } }
+
+.svc-line { opacity: 0; animation: line 4.5s steps(1) infinite; }
+@keyframes line { 0% { opacity: 0; } 8%, 92% { opacity: 1; } 100% { opacity: 0; } }
+
+.srch-type { clip-path: inset(0 100% 0 0); animation: type 4s steps(16) infinite; }
+@keyframes type { 0% { clip-path: inset(0 100% 0 0); } 40%, 100% { clip-path: inset(0 0 0 0); } }
+.srch-hit { animation: hit 4s ease infinite; }
+@keyframes hit { 0%, 45% { fill: #b3b3ae; } 60%, 100% { fill: #002fa7; } }
+.srch-ring { transform-origin: 260px 170px; animation: ring 4s cubic-bezier(.16, 1, .3, 1) infinite; }
+@keyframes ring { 0%, 50% { opacity: 0; scale: .6; } 70%, 100% { opacity: 1; scale: 1; } }
+
+/* Quote: words darken as --q passes their share of the line. */
+.quote { --q: 0; }
+.quote-word { opacity: clamp(.12, (var(--q) - var(--k)) * 6 + .12, 1); transition: opacity .2s linear; }
+
+/* Archive: the cursor card fades and lifts in. */
+.arch-card { opacity: 0; transition: opacity .25s ease; will-change: transform; }
+.arch-card[data-on="true"] { opacity: 1; }
+
+/* Experience rail. */
+.timeline::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 48px; width: 1px; background: color-mix(in srgb, var(--fg) 15%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rag-hit, .rag-dot, .svc-dot, .fc-draw, .fc-band, .svc-line, .srch-type, .srch-hit, .srch-ring { animation: none; opacity: 1; stroke-dashoffset: 0; clip-path: none; offset-distance: 50%; }
+  .cap-visual, .quote-word { transition: none; }
+}
+
+/* Case-study pipeline: each new stage's text rises in. */
+.pipe-detail { animation: pipe-in .6s cubic-bezier(.16, 1, .3, 1); }
+@keyframes pipe-in { from { opacity: 0; translate: 0 12px; } }
+@media (prefers-reduced-motion: reduce) { .pipe-detail { animation: none; } }

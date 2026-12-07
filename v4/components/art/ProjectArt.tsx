@@ -41,26 +41,86 @@ const galaxy = (() => {
   return draw;
 })();
 
-// TrueFlood: a river level with one flood peak, drawn over time; crossing the threshold fires an alert with its reason.
+// TrueFlood: a live hydrograph. Rain falls into gauges, the observed level scrolls in, the model
+// draws a two-day forecast cone past "now", and when the cone crosses the threshold an alert card
+// states its reason. Illustration of the system, not measured data.
 const river: Draw = (c, w, h, t) => {
-  const n = 160, th = 0.62, pad = h * 0.14, base = h - pad, top = pad;
-  const v = (i: number) => { const x = i / (n - 1); return 0.3 + 0.06 * Math.sin(x * 12) + 0.035 * Math.sin(x * 31 + 1) + 0.42 * Math.exp(-(((x - 0.72) / 0.07) ** 2)); };
-  const Y = (val: number) => base - val * (base - top);
-  const shown = Math.floor(((t * 0.00012) % 1.25) * n);
-  c.setLineDash([4, 5]); c.strokeStyle = MUTE; c.beginPath(); c.moveTo(0, Y(th)); c.lineTo(w, Y(th)); c.stroke(); c.setLineDash([]);
-  label(c, 12, Y(th) - 8, "alert threshold", "#8a8a86");
-  c.strokeStyle = INK; c.lineWidth = 1.4; c.beginPath();
-  let crossed = -1;
-  for (let i = 0; i <= Math.min(shown, n - 1); i++) {
-    const x = (i / (n - 1)) * w;
-    if (i) c.lineTo(x, Y(v(i))); else c.moveTo(x, Y(v(i)));
-    if (crossed < 0 && v(i) >= th) crossed = i;
+  const left = w * 0.06, right = w * 0.94, top = h * 0.2, base = h * 0.86, nowX = left + (right - left) * 0.68;
+  const Y = (v: number) => base - v * (base - top);
+  const s = t * 0.00035;
+  const lvl = (x: number) => { const u = x + s; return 0.32 + 0.05 * Math.sin(u * 2.1) + 0.03 * Math.sin(u * 5.3 + 1) + 0.4 * Math.max(0, Math.sin(u * 0.85)) ** 6; };
+  const X = (i: number, n: number) => left + (i / n) * (right - left);
+  // grid
+  c.strokeStyle = "#e7e7e2"; c.lineWidth = 1;
+  for (let i = 0; i <= 8; i++) { const x = X(i, 8); c.beginPath(); c.moveTo(x, top); c.lineTo(x, base); c.stroke(); }
+  for (let j = 0; j <= 4; j++) { const y = top + (j / 4) * (base - top); c.beginPath(); c.moveTo(left, y); c.lineTo(right, y); c.stroke(); }
+  // rainfall bars hanging from the top, driven by the same signal
+  for (let i = 0; i < 34; i++) {
+    const x = X(i, 34), u = (i / 34) * 6 + s, rain = Math.max(0, Math.sin(u * 0.85 + 0.9)) ** 4 * 0.9 + 0.08 * Math.abs(Math.sin(u * 7));
+    c.fillStyle = x < nowX ? "rgba(0,47,167,0.2)" : "rgba(0,47,167,0.08)";
+    c.fillRect(x, top - h * 0.12, (right - left) / 34 - 3, rain * h * 0.1);
   }
+  label(c, left, top - h * 0.14, "RAINFALL · MM/H", "#8a8a86");
+  // threshold
+  const th = 0.58;
+  c.setLineDash([5, 5]); c.strokeStyle = "#c43c2c"; c.beginPath(); c.moveTo(left, Y(th)); c.lineTo(right, Y(th)); c.stroke(); c.setLineDash([]);
+  label(c, right - 108, Y(th) - 8, "FLOOD STAGE", "#c43c2c");
+  // forecast cone past now
+  const n = 120, steps = Math.round(n * 0.32);
+  c.fillStyle = "rgba(0,47,167,0.13)"; c.beginPath();
+  for (let i = 0; i <= steps; i++) { const x = nowX + (i / steps) * (right - nowX), u = 6 * (0.68 + (i / steps) * 0.32); c.lineTo(x, Y(lvl(u) + 0.02 + i / steps * 0.1)); }
+  for (let i = steps; i >= 0; i--) { const x = nowX + (i / steps) * (right - nowX), u = 6 * (0.68 + (i / steps) * 0.32); c.lineTo(x, Y(lvl(u) - 0.02 - i / steps * 0.06)); }
+  c.fill();
+  c.strokeStyle = ACCENT; c.lineWidth = 1.5; c.setLineDash([2, 4]); c.beginPath();
+  let cross = -1;
+  for (let i = 0; i <= steps; i++) { const x = nowX + (i / steps) * (right - nowX), v = lvl(6 * (0.68 + (i / steps) * 0.32)); if (i) c.lineTo(x, Y(v)); else c.moveTo(x, Y(v)); if (cross < 0 && v >= th) cross = x; }
+  c.stroke(); c.setLineDash([]);
+  // observed level up to now
+  c.strokeStyle = INK; c.lineWidth = 2; c.beginPath();
+  for (let i = 0; i <= n; i++) { const x = left + (i / n) * (nowX - left); const v = lvl(6 * 0.68 * (i / n)); if (i) c.lineTo(x, Y(v)); else c.moveTo(x, Y(v)); }
   c.stroke();
-  if (crossed >= 0 && shown >= crossed) {
-    const x = (crossed / (n - 1)) * w, y = Y(v(crossed));
-    c.fillStyle = ACCENT; c.beginPath(); c.arc(x, y, 4, 0, Math.PI * 2); c.fill();
-    label(c, x - 150, y - 16, "ALERT · level above threshold", ACCENT);
+  // now marker
+  c.fillStyle = INK; c.fillRect(nowX, top, 1, base - top);
+  label(c, nowX + 6, base + 16, "NOW", INK); label(c, right - 70, base + 16, "+48 H", ACCENT); label(c, left, base + 16, "-7 DAYS", "#8a8a86");
+  const nv = lvl(6 * 0.68); c.fillStyle = INK; c.beginPath(); c.arc(nowX, Y(nv), 4, 0, Math.PI * 2); c.fill();
+  // alert card when the forecast crosses flood stage
+  if (cross > 0) {
+    const pulse = 0.5 + 0.5 * Math.sin(t * 0.006);
+    c.fillStyle = `rgba(196,60,44,${0.25 + pulse * 0.5})`; c.beginPath(); c.arc(cross, Y(th), 5 + pulse * 5, 0, Math.PI * 2); c.fill();
+    const bw = Math.min(250, w * 0.42), bx = Math.max(left, Math.min(cross - bw / 2, right - bw)), by = top + 6;
+    c.fillStyle = "#fff"; c.fillRect(bx, by, bw, 58); c.strokeStyle = "#c43c2c"; c.strokeRect(bx + 0.5, by + 0.5, bw - 1, 58);
+    label(c, bx + 10, by + 18, "ALERT · LEVEL 2 · IN ~36 H", "#c43c2c");
+    label(c, bx + 10, by + 34, "Reason: 48 h rainfall high", INK);
+    label(c, bx + 10, by + 48, "and level rising 3 days", INK);
+  }
+};
+
+// SupportLens Copilot: a ticket is resolved only through evidence. Sources light up one by one,
+// each linked to the ticket, then a recommendation waits for a human to approve it.
+const evidence: Draw = (c, w, h, t) => {
+  const cyc = (t * 0.00028) % 1;
+  const tw = Math.min(w * 0.3, 260), tx = w * 0.06, ty = h * 0.3, th = h * 0.4;
+  c.fillStyle = "#fff"; c.fillRect(tx, ty, tw, th); c.strokeStyle = "#dcdcd6"; c.strokeRect(tx + 0.5, ty + 0.5, tw, th);
+  label(c, tx + 12, ty + 20, "TICKET #4471", "#8a8a86");
+  c.font = "15px Georgia, serif"; c.fillStyle = INK;
+  c.fillText("“I was charged twice", tx + 12, ty + 46); c.fillText("for one order.”", tx + 12, ty + 66);
+  label(c, tx + 12, ty + th - 14, "priority · billing", ACCENT);
+  const src = ["Customer record · 2 orders", "Payment log · 2 charges, 1 order", "Policy §4.2 · duplicate charges", "Rule · refund if duplicate"];
+  const sx = w * 0.52, sw = Math.min(w * 0.4, 300);
+  src.forEach((s, i) => {
+    const y = h * 0.14 + i * h * 0.15, on = cyc > 0.1 + i * 0.13;
+    c.strokeStyle = on ? ACCENT : "#e2e2dd"; c.lineWidth = on ? 1.4 : 1;
+    c.beginPath(); c.moveTo(tx + tw, ty + th / 2); c.bezierCurveTo(sx - 60, ty + th / 2, sx - 60, y + 14, sx, y + 14); c.stroke();
+    c.fillStyle = on ? "#fff" : PAPER; c.fillRect(sx, y, sw, 28); c.strokeStyle = on ? ACCENT : "#e2e2dd"; c.strokeRect(sx + 0.5, y + 0.5, sw, 28);
+    label(c, sx + 10, y + 18, (on ? "✓ " : "· ") + s, on ? INK : "#a3a39e");
+  });
+  if (cyc > 0.68) {
+    const ry = h * 0.76, pulse = 0.5 + 0.5 * Math.sin(t * 0.006);
+    c.fillStyle = INK; c.fillRect(sx, ry, sw, 40);
+    label(c, sx + 10, ry + 17, "RECOMMEND · REFUND ONE CHARGE", "#fff");
+    label(c, sx + 10, ry + 32, "4 sources · awaiting approval", "#9fb4ff");
+    c.fillStyle = `rgba(0,47,167,${0.5 + pulse * 0.5})`; c.fillRect(sx + sw - 74, ry + 10, 64, 20);
+    label(c, sx + sw - 64, ry + 24, "APPROVE", "#fff");
   }
 };
 
@@ -112,7 +172,7 @@ function label(c: CanvasRenderingContext2D, x: number, y: number, text: string, 
   c.font = "11px ui-monospace, monospace"; c.fillStyle = color; c.fillText(text, x, y);
 }
 
-const ART: Record<string, Draw> = { bliss: galaxy, trueflood: river, "studymind-ai": page, lyra: roll };
+const ART: Record<string, Draw> = { bliss: galaxy, trueflood: river, supportlens: evidence, "studymind-ai": page, lyra: roll };
 
 export default function ProjectArt({ slug, className = "" }: { slug: string; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
