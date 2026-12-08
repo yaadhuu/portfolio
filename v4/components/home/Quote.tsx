@@ -24,7 +24,7 @@ export default function Quote() {
 
   const words = quote.text.split(" ");
   return (
-    <section ref={ref} data-theme="#ffffff #111111 #002fa7" className="quote px-[2.5vw] py-[22vh] text-center" aria-label={`${quote.text} ${quote.by}`}>
+    <section ref={ref} data-theme="#ffffff #111111 #c2410c" className="quote px-[2.5vw] py-[22vh] text-center" aria-label={`${quote.text} ${quote.by}`}>
       <p aria-hidden="true" className="mx-auto max-w-[18ch] font-serif text-[clamp(44px,7vw,120px)] leading-[0.98] tracking-[-0.01em]">
         {words.map((w, i) => (
           <span key={i} className="quote-word" style={{ "--k": i / words.length } as React.CSSProperties}>{w} </span>

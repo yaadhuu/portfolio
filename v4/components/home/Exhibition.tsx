@@ -45,11 +45,11 @@ export default function Exhibition() {
   }, []);
 
   return (
-    <section id="work" data-theme="#f6f6f3 #111111 #002fa7" className="exhibit" aria-labelledby="work-title">
+    <section id="work" data-theme="#f6f6f3 #111111 #c2410c" className="exhibit" aria-labelledby="work-title">
       <div ref={pinRef} className="exhibit-pin">
         <header className="flex items-baseline justify-between gap-6 px-[2.5vw] pt-[6vh]">
           <div className="flex items-baseline gap-6">
-            <span className="text-[12px] uppercase tracking-[0.12em] text-mute">02 (selected work)</span>
+            <span className="text-[12px] uppercase tracking-[0.12em] text-mute">Work</span>
             <h2 id="work-title" className="font-serif text-[clamp(36px,4vw,64px)] leading-none">Selected work</h2>
           </div>
           <span className="exhibit-hud text-[12px] uppercase tracking-[0.12em] text-mute" aria-hidden="true">
@@ -71,7 +71,6 @@ export default function Exhibition() {
                     {p.year && <span className="font-serif text-[24px] text-mute">, {p.year}</span>}
                   </dt>
                   <dd className="mt-3 font-serif text-[20px] italic leading-snug">{p.tagline}</dd>
-                  {p.status && <dd className="mt-3 text-accent">● {p.status}</dd>}
                   <dd className="mt-5 text-mute">{p.kind}</dd>
                   <dd className="text-mute">{p.stack.slice(0, 4).join(" · ")}</dd>
                   <dd className="mt-5 border-t border-ink/15 pt-4">

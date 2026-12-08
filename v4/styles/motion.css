@@ -11,7 +11,6 @@
 
 /* Footer: the touch (components/ui/Touch.tsx). Hands move on --t; words write in once touched. */
 .touch { --t: 0; position: relative; isolation: isolate; padding-block: 4vh 2vh; }
-.touch-radiance { position: absolute; z-index: -1; left: -2.5vw; right: -2.5vw; top: -4vh; height: calc(100% + 8vh); width: calc(100% + 5vw); image-rendering: pixelated; pointer-events: none; }
 .touch-hands { position: relative; height: clamp(140px, 24vw, 380px); pointer-events: none; }
 .touch-hand { position: absolute; top: 0; height: 100%; width: auto; image-rendering: pixelated; opacity: calc(.2 + var(--t) * .8); }
 .touch-left { right: 50.2%; translate: calc((1 - var(--t)) * -40vw) 1.5%; }

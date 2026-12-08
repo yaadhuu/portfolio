@@ -41,7 +41,6 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           <h1 className="font-serif text-[clamp(72px,14vw,260px)] leading-[0.85] tracking-[-0.01em]">{p.title}</h1>
         </ViewTransition>
         <p className="mt-6 font-serif text-[clamp(24px,2.6vw,40px)] italic text-mute">{p.tagline}</p>
-        {p.status && <p className="mt-6 inline-flex items-center gap-2 border border-accent px-3 py-1.5 text-[12px] uppercase tracking-[0.08em] text-accent"><i className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" aria-hidden="true" />{p.status} · being built now</p>}
       </header>
 
       {/* Cover: the same artwork as the exhibition frame, so it morphs in. Real screenshots go below once supplied. */}
@@ -82,7 +81,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             <Pipeline steps={p.pipeline} />
           </section>
           <section>
-            <h2 className="mb-6 text-[12px] uppercase tracking-[0.12em] text-mute">{p.status ? "Targets and status" : "Results"}</h2>
+            <h2 className="mb-6 text-[12px] uppercase tracking-[0.12em] text-mute">Results</h2>
             <ImpactStats metrics={p.results} />
             {p.honest && <p className="mt-8 max-w-[60ch] border-l-2 border-accent pl-4 text-[15px] leading-relaxed">{p.honest}</p>}
           </section>

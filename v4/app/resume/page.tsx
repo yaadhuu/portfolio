@@ -17,7 +17,7 @@ const H = ({ children }: { children: React.ReactNode }) => (
 
 export default function Resume() {
   return (
-    <main data-theme="#ffffff #111111 #002fa7" className="mx-auto max-w-[920px] px-6 pb-24 pt-6 print:max-w-none print:p-0 print:text-[11px]">
+    <main data-theme="#ffffff #111111 #c2410c" className="mx-auto max-w-[920px] px-6 pb-24 pt-6 print:max-w-none print:p-0 print:text-[11px]">
       <nav className="mb-14 flex items-center justify-between text-[12px] uppercase tracking-[0.08em] print:hidden">
         <Link href="/" className="inline-flex min-h-11 items-center hover:text-accent">← Portfolio</Link>
         <PrintButton />
@@ -58,7 +58,7 @@ export default function Resume() {
             <li key={p.slug}>
               <p className="flex flex-wrap justify-between gap-2">
                 <span className="font-medium">{p.title} · <span className="font-normal italic">{p.tagline}</span></span>
-                <span className="text-ink/60">{p.status ?? p.stack.slice(0, 3).join(", ")}</span>
+                <span className="text-ink/60">{p.stack.slice(0, 3).join(", ")}</span>
               </p>
               <ul className="mt-1 list-disc pl-5 text-[14px] leading-relaxed text-ink/75 print:text-[11px]">
                 {p.built.slice(0, 3).map((b) => <li key={b}>{b}</li>)}

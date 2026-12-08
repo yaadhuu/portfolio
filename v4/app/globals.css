@@ -6,7 +6,7 @@
 @import "../styles/sections.css";
 
 /* Colours are runtime variables: each section's data-theme repaints them on scroll (components/providers/Motion.tsx). */
-:root { --bg: #ffffff; --fg: #111111; --ac: #002fa7; }
+:root { --bg: #ffffff; --fg: #111111; --ac: #c2410c; }
 
 @theme inline {
   --color-paper: var(--bg);

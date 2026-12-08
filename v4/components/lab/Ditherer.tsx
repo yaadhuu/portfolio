@@ -13,7 +13,7 @@ const ALGOS: { id: Algo; label: string }[] = [
 // Palettes run dark to light.
 const PALETTES: { id: string; colors: string[] }[] = [
   { id: "Ink", colors: ["#111111", "#ffffff"] },
-  { id: "Klein", colors: ["#002fa7", "#f4f6ff"] },
+  { id: "Klein", colors: ["#c2410c", "#f4f6ff"] },
   { id: "Night", colors: ["#060a1f", "#3b5bdb", "#eef1ff"] },
   { id: "Newsprint", colors: ["#1b1b1b", "#8a8a85", "#f1efe8"] },
 ];

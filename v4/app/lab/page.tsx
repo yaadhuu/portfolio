@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function Lab() {
   return (
-    <main data-theme="#ffffff #111111 #002fa7" className="min-h-svh px-[2.5vw] pb-[12vh] pt-5">
+    <main data-theme="#ffffff #111111 #c2410c" className="min-h-svh px-[2.5vw] pb-[12vh] pt-5">
       <nav aria-label="Primary" className="flex items-center justify-between text-[12px] uppercase tracking-[0.08em]">
         <Link href="/" className="inline-flex min-h-11 items-center hover:text-accent">← Yeadhu Krishna</Link>
         <span className="text-mute">Lab / 01</span>

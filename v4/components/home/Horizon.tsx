@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { thesis, evidence } from "@/lib/site";
+import { capabilities } from "@/lib/site";
 
 const INK = "#0d0a08"; // warm night, so the orange dawn reads as light, not fire
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -116,30 +116,34 @@ export default function Horizon() {
     };
   }, []);
 
-  const words = thesis.split(" ");
+  const heading = "Four areas I work across.".split(" ");
 
   return (
     <section ref={sectionRef} className="horizon" aria-label="How I work">
       <div className="horizon-stage">
         <canvas ref={canvasRef} className="horizon-canvas" aria-hidden="true" />
         <div className="horizon-copy">
-          <p className="mb-8 text-[12px] uppercase tracking-[0.12em] text-[#a39a8f]">How I work</p>
-          <p className="horizon-statement font-serif">
-            {words.map((w, i) => (
-              <span key={i} className="word" style={{ "--t": (0.32 + (i / words.length) * 0.16).toFixed(3) } as React.CSSProperties}>
+          <p className="mb-4 text-[12px] md:mb-6 uppercase tracking-[0.12em] text-[#a39a8f]">How I work</p>
+          <h2 className="horizon-statement font-serif">
+            {heading.map((w, i) => (
+              <span key={i} className="word" style={{ "--t": (0.3 + (i / heading.length) * 0.08).toFixed(3) } as React.CSSProperties}>
                 {w}{" "}
               </span>
             ))}
-          </p>
-          <ul className="mt-14 border-t border-white/12">
-            {evidence.map((e, i) => (
-              <li key={e.slug} className="proof flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 border-b border-white/12 py-5"
-                style={{ "--t": (0.52 + i * 0.05).toFixed(3) } as React.CSSProperties}>
-                <span className="font-serif text-[clamp(22px,2.4vw,36px)] italic leading-tight">{e.line}</span>
-                <span className="text-[12px] uppercase tracking-[0.08em] text-[#a39a8f]">{e.project} · {e.metric}</span>
+          </h2>
+          <ol className="mt-6 border-t md:mt-10 border-white/12">
+            {capabilities.map((c, i) => (
+              <li key={c.id} className="proof grid gap-x-8 gap-y-2 border-b border-white/12 py-3 md:grid-cols-12 md:py-5"
+                style={{ "--t": (0.4 + i * 0.08).toFixed(3) } as React.CSSProperties}>
+                <span className="cap-num text-[12px] uppercase tracking-[0.08em] md:col-span-1 md:pt-2">0{i + 1}</span>
+                <h3 className="font-serif text-[clamp(22px,2.3vw,36px)] leading-[1.05] md:col-span-4">{c.title}</h3>
+                <div className="md:col-span-7">
+                  <p className="max-w-[60ch] text-[14px] leading-snug text-[#d9d1c6] md:text-[15px] md:leading-relaxed">{c.summary}</p>
+                  <p className="mt-2 hidden text-[11px] uppercase tracking-[0.08em] text-[#8f867b] md:block">{c.tools.join(" · ")}</p>
+                </div>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </div>
     </section>

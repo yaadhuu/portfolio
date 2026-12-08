@@ -1,14 +1,14 @@
 import { person, links } from "@/lib/site";
 import Touch from "@/components/ui/Touch";
 
-// Footer: the ask, the email, then the touch from the Creation of Adam writing "Engineering is Art."
+// Footer: availability, the email, then the touch from the Creation of Adam writing "Engineering is Art."
 export default function Contact() {
   return (
-    <footer id="contact" data-theme="#ffffff #111111 #002fa7" className="px-[2.5vw] pb-8 pt-[16vh]">
+    <footer id="contact" data-theme="#ffffff #111111 #002fa7" className="overflow-x-clip px-[2.5vw] pb-8 pt-[16vh]">
       <hr className="border-ink/15" />
-      <p className="mt-[10vh] text-[12px] uppercase tracking-[0.12em] text-mute">(contact)</p>
+      <p className="mt-[10vh] text-[12px] uppercase tracking-[0.12em] text-mute">Contact</p>
       <p data-reveal className="mt-6 max-w-[20ch] font-serif text-[clamp(36px,4.4vw,72px)] leading-[0.95]">
-        Hiring for machine learning or software in 2027? <span className="italic text-accent">I’d like to hear about it.</span>
+        Open to full-time roles in machine learning and software from 2027. <span className="italic text-accent">Happy to talk.</span>
       </p>
       <a href={`mailto:${person.email}`} data-verb="Say hi" className="mt-8 inline-flex min-h-11 items-center text-[14px] hover:text-accent">{person.email} →</a>
 

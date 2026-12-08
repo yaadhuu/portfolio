@@ -1,34 +1,34 @@
 import { certifications } from "@/lib/site";
-import SectionHead from "@/components/ui/SectionHead";
-import ToolIcon, { hasIcon } from "@/components/ui/ToolIcon";
 
-// Issuer mark: the brand icon where Simple Icons has it, otherwise a typeset wordmark.
+// Issuer wordmarks only where the issuer is the credential (AWS, IBM); the rest read as text.
 function Mark({ mark }: { mark: string }) {
-  if (hasIcon(mark)) return <span className="text-ink"><ToolIcon name={mark} size={30} /></span>;
-  const style = mark === "aws"
-    ? "font-sans text-[26px] font-bold lowercase tracking-[-0.04em]"
-    : "font-sans text-[24px] font-bold tracking-[0.12em]";
-  return <span className={style}>{mark}</span>;
+  if (mark === "aws") return <span className="font-sans text-[24px] font-bold lowercase tracking-[-0.04em]">aws</span>;
+  if (mark === "IBM") return <span className="font-sans text-[22px] font-bold tracking-[0.12em]">IBM</span>;
+  return null;
 }
 
-// Certifications: a wall of cards; each tilts toward the cursor and lifts its accent edge.
+// Credentials on a cream ground: a typeset register, one row per certificate.
 export default function Certifications() {
   return (
-    <section id="certifications" data-theme="#f6f6f3 #111111 #002fa7" className="px-[2.5vw] py-[16vh]">
-      <SectionHead index="07" label="Certifications" title="Credentials" />
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        {certifications.map((c) => (
-          <li key={c.name} data-reveal className="cert group relative flex min-h-[260px] flex-col justify-between overflow-hidden border border-ink/10 bg-paper p-6 transition-[translate,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-28px_rgba(0,0,0,.35)]">
-            <i className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100" aria-hidden="true" />
-            <div className="flex h-10 items-center"><Mark mark={c.mark} /></div>
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.08em] text-accent">{c.area}</p>
-              <p className="mt-2 font-serif text-[24px] leading-[1.1]">{c.name}</p>
-              <p className="mt-3 text-[13px] leading-snug text-mute">{c.issuer}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+    <section id="certifications" data-theme="#f4eee2 #1a1612 #c2410c" className="px-[2.5vw] py-[16vh]">
+      <div className="grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <p className="text-[12px] uppercase tracking-[0.12em] text-mute">Certifications</p>
+          <h2 className="mt-6 font-serif text-[clamp(44px,5vw,84px)] italic leading-[0.95]">Credentials</h2>
+        </div>
+        <ul className="border-t border-ink/15 lg:col-span-8">
+          {certifications.map((c) => (
+            <li key={c.name} className="cert-row group grid grid-cols-[5rem_1fr] items-center gap-x-6 gap-y-1 border-b border-ink/15 py-6 md:grid-cols-[5rem_1fr_12rem]">
+              <span className="row-span-2 flex h-10 items-center md:row-span-1"><Mark mark={c.mark} /></span>
+              <span className="font-serif text-[clamp(22px,2vw,30px)] leading-tight transition-[translate] duration-500 group-hover:translate-x-1.5">{c.name}</span>
+              <span className="text-[13px] leading-snug text-mute md:text-right">
+                {c.issuer}
+                <span className="block text-[11px] uppercase tracking-[0.08em] text-accent">{c.area}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

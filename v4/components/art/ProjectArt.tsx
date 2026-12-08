@@ -10,7 +10,7 @@ import { useEffect, useRef } from "react";
 
 const INK = "#111111";
 const MUTE = "#b9b9b4";
-const ACCENT = "#002fa7";
+const ACCENT = "#c2410c";
 const PAPER = "#f6f6f3";
 
 type Draw = (c: CanvasRenderingContext2D, w: number, h: number, t: number) => void;
@@ -57,7 +57,7 @@ const river: Draw = (c, w, h, t) => {
   // rainfall bars hanging from the top, driven by the same signal
   for (let i = 0; i < 34; i++) {
     const x = X(i, 34), u = (i / 34) * 6 + s, rain = Math.max(0, Math.sin(u * 0.85 + 0.9)) ** 4 * 0.9 + 0.08 * Math.abs(Math.sin(u * 7));
-    c.fillStyle = x < nowX ? "rgba(0,47,167,0.2)" : "rgba(0,47,167,0.08)";
+    c.fillStyle = x < nowX ? "rgba(194,65,12,0.2)" : "rgba(194,65,12,0.08)";
     c.fillRect(x, top - h * 0.12, (right - left) / 34 - 3, rain * h * 0.1);
   }
   label(c, left, top - h * 0.14, "RAINFALL · MM/H", "#8a8a86");
@@ -67,7 +67,7 @@ const river: Draw = (c, w, h, t) => {
   label(c, right - 108, Y(th) - 8, "FLOOD STAGE", "#c43c2c");
   // forecast cone past now
   const n = 120, steps = Math.round(n * 0.32);
-  c.fillStyle = "rgba(0,47,167,0.13)"; c.beginPath();
+  c.fillStyle = "rgba(194,65,12,0.13)"; c.beginPath();
   for (let i = 0; i <= steps; i++) { const x = nowX + (i / steps) * (right - nowX), u = 6 * (0.68 + (i / steps) * 0.32); c.lineTo(x, Y(lvl(u) + 0.02 + i / steps * 0.1)); }
   for (let i = steps; i >= 0; i--) { const x = nowX + (i / steps) * (right - nowX), u = 6 * (0.68 + (i / steps) * 0.32); c.lineTo(x, Y(lvl(u) - 0.02 - i / steps * 0.06)); }
   c.fill();
@@ -119,7 +119,7 @@ const evidence: Draw = (c, w, h, t) => {
     c.fillStyle = INK; c.fillRect(sx, ry, sw, 40);
     label(c, sx + 10, ry + 17, "RECOMMEND · REFUND ONE CHARGE", "#fff");
     label(c, sx + 10, ry + 32, "4 sources · awaiting approval", "#9fb4ff");
-    c.fillStyle = `rgba(0,47,167,${0.5 + pulse * 0.5})`; c.fillRect(sx + sw - 74, ry + 10, 64, 20);
+    c.fillStyle = `rgba(194,65,12,${0.5 + pulse * 0.5})`; c.fillRect(sx + sw - 74, ry + 10, 64, 20);
     label(c, sx + sw - 64, ry + 24, "APPROVE", "#fff");
   }
 };
@@ -131,7 +131,7 @@ const page: Draw = (c, w, h, t) => {
   const r = rand(3), lines = 17, hit = 9, phase = (t * 0.0004) % 1;
   for (let i = 0; i < lines; i++) {
     const y = py + ph * 0.1 + i * (ph * 0.8) / lines, lw = pw * (0.55 + r() * 0.3);
-    if (i === hit) { c.fillStyle = "rgba(0,47,167,0.14)"; c.fillRect(px + pw * 0.1 - 4, y - 5, lw * Math.min(1, phase * 2.2) + 8, 10); }
+    if (i === hit) { c.fillStyle = "rgba(194,65,12,0.14)"; c.fillRect(px + pw * 0.1 - 4, y - 5, lw * Math.min(1, phase * 2.2) + 8, 10); }
     c.fillStyle = i === hit ? ACCENT : "#cfcfca"; c.fillRect(px + pw * 0.1, y - 1.5, lw, 3);
   }
   label(c, px + pw * 0.1, py + ph + 18, "p. 12", "#8a8a86");

@@ -40,7 +40,7 @@ export default function Hero() {
   const meta = [person.school, `${person.location}${time ? ` · ${time} IST` : ""}`, person.availability];
 
   return (
-    <header data-theme="#ffffff #111111 #002fa7" data-e={scrolled} className="hero relative z-10 flex h-svh min-h-[600px] flex-col px-[2.5vw] pb-[3vh] pt-5">
+    <header data-theme="#ffffff #111111 #c2410c" data-e={scrolled} className="hero relative z-10 flex h-svh min-h-[600px] flex-col px-[2.5vw] pb-[3vh] pt-5">
       <nav aria-label="Primary" className="fade-in flex justify-end text-[12px] uppercase tracking-[0.08em]">
         <ul className="flex gap-1">
           {nav.map((n) => (
@@ -64,10 +64,6 @@ export default function Hero() {
         </h1>
         <p className="fade-in mt-[3.5vh] font-serif text-[clamp(26px,2.8vw,46px)] italic leading-none text-accent">{person.statement}</p>
         <p className="fade-in mt-5 max-w-[52ch] text-[15px] leading-relaxed text-ink/70">{person.tagline}</p>
-        <div className="fade-in mt-8 flex flex-wrap justify-center gap-3 text-[12px] uppercase tracking-[0.08em]">
-          <a href="#work" className="inline-flex min-h-11 items-center bg-ink px-5 text-paper transition-colors hover:bg-accent">See the work</a>
-          <a href="/resume" className="inline-flex min-h-11 items-center border border-ink/20 px-5 transition-colors hover:border-ink">Resume</a>
-        </div>
       </div>
 
       <ul className="fade-in grid gap-2 text-[12px] uppercase tracking-[0.08em] text-mute sm:grid-cols-3">

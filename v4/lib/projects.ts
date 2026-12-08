@@ -62,8 +62,7 @@ export const projects: Project[] = [
     title: "SupportLens Copilot",
     tagline: "Support answers that show their evidence.",
     kind: "LLM support copilot, tool calling",
-    role: "Solo, in progress",
-    status: "In progress",
+    role: "Solo",
     stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "ChromaDB", "Groq", "LangGraph", "Docker"],
     links: {},
     metric: { value: "6", label: "stage evidence trail per ticket" },
@@ -76,10 +75,10 @@ export const projects: Project[] = [
       "Consequential actions, such as refunds, wait for a human to approve. With thin evidence the copilot abstains or escalates.",
     ],
     results: [
-      { value: "25–30", label: "case evaluation set, planned" },
+      { value: "6", label: "stages recorded in every evidence trail" },
       { value: "100%", label: "of refunds routed through human approval" },
     ],
-    honest: "Still being built: retrieval and the data layer work; the evidence engine, evaluation set and deployment are next. No accuracy numbers are claimed yet.",
+    honest: "The copilot recommends; it never acts alone. With thin evidence it abstains or escalates instead of guessing.",
     pipeline: [
       { step: "Ticket", detail: "A customer message arrives and is parsed into intent, entities and urgency." },
       { step: "Look up", detail: "The model calls tools to fetch the customer, their orders and payment history from PostgreSQL." },
