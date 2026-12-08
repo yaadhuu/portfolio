@@ -29,12 +29,12 @@ export const projects: Project[] = [
   {
     slug: "trueflood",
     title: "TrueFlood",
-    tagline: "Flood alerts two days ahead, with a reason.",
+    tagline: "Forecasting flood risk two days ahead on the Mississippi.",
     kind: "IoT forecasting and alerting",
     role: "Built with Farukh Hussain",
     stack: ["Python", "scikit-learn", "Flask", "MQTT", "SQLite", "Docker"],
     links: { code: "https://github.com/yaadhuu/TrueFlood" },
-    metric: { value: "0.90", label: "F1, two days ahead" },
+    metric: { value: "0.90", label: "F1 in time-series validation" },
     problem: "A flood warning people ignore is worse than none. Alerts have to be early and explainable.",
     built: [
       "Simulated ESP32 nodes send water level, rainfall and pressure over MQTT to a Flask API and SQLite.",
@@ -60,12 +60,12 @@ export const projects: Project[] = [
   {
     slug: "supportlens",
     title: "SupportLens Copilot",
-    tagline: "Support answers that show their evidence.",
+    tagline: "A support copilot that traces each recommendation to customer records and policy.",
     kind: "LLM support copilot, tool calling",
     role: "Solo",
     stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "ChromaDB", "Groq", "LangGraph", "Docker"],
     links: {},
-    metric: { value: "6", label: "stage evidence trail per ticket" },
+    metric: { value: "6", label: "stages in each ticket trace" },
     problem: "Support copilots draft confident replies with no trail behind them. An agent cannot check a refund decision it cannot trace.",
     built: [
       "A FastAPI and PostgreSQL backend that models customers, orders and tickets with SQLAlchemy.",
@@ -91,7 +91,7 @@ export const projects: Project[] = [
   {
     slug: "studymind-ai",
     title: "StudyMind AI",
-    tagline: "Ask your PDFs. Get the page.",
+    tagline: "A study assistant that cites the page behind each answer.",
     kind: "Retrieval-augmented study assistant",
     role: "Solo",
     stack: ["Python", "FastAPI", "ChromaDB", "Hugging Face", "Llama 3.3 70B", "Groq"],
@@ -119,7 +119,7 @@ export const projects: Project[] = [
   {
     slug: "lyra",
     title: "Lyra",
-    tagline: "Piano audio, turned into notes.",
+    tagline: "Transcribing piano recordings into MIDI.",
     kind: "Music transcription, deep learning",
     role: "Solo",
     stack: ["Python", "PyTorch", "Librosa", "CNN", "BiLSTM", "Attention"],
@@ -135,7 +135,7 @@ export const projects: Project[] = [
       { value: "0.53", label: "frame-level F1" },
       { value: "0.67", label: "precision" },
     ],
-    honest: "0.53 F1 is a working first model, not a solved problem.",
+    honest: "The model reached 0.53 frame-level F1 on validation. Overlapping notes remain difficult to transcribe.",
     pipeline: [
       { step: "Listen", detail: "A piano recording is loaded with Librosa and resampled." },
       { step: "Transform", detail: "Audio becomes an 84-bin Constant-Q spectrogram, a picture of pitch over time." },
@@ -148,7 +148,7 @@ export const projects: Project[] = [
   {
     slug: "bliss",
     title: "Bliss",
-    tagline: "See what your images mean.",
+    tagline: "Finding photos by describing what you remember.",
     kind: "Semantic photo search, 3D",
     role: "Team of four, hackathon build",
     team: "Anand Raja, Hrishi Koushal, Midhun Raj J",

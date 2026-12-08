@@ -192,6 +192,7 @@ export default function ProjectArt({ slug, className = "" }: { slug: string; cla
       const dpr = Math.min(devicePixelRatio || 1, 2);
       w = cv.clientWidth; h = cv.clientHeight;
       cv.width = w * dpr; cv.height = h * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cancelAnimationFrame(raf);
       frame(performance.now());
     };
     const ro = new ResizeObserver(size);

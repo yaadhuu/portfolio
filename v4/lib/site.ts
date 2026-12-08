@@ -5,9 +5,9 @@ export const person = {
   name: "Yadhu Krishna", // shown on load; the e slides in on scroll
   display: "Yeadhu Krishna",
   // Voice: confident, specific, no buzzwords. One thread runs through the site: systems you can check.
-  statement: "Machine learning systems, built end to end.",
-  tagline: "From data and models to the APIs and interfaces that put them in front of people.",
-  bio: "I work where models meet products: retrieval pipelines, forecasting systems and the backends and interfaces around them. My rule is simple. If a system makes a decision, it should be able to show why.",
+  statement: "Machine learning & software engineering",
+  tagline: "I build forecasting tools, document search systems and software that explains how a model reached its answer.",
+  bio: "I study computer science at VIT-AP. My projects focus on forecasting and retrieval, especially how to test a prediction or trace an answer back to its source.",
   education: "B.Tech Computer Science and Engineering · VIT-AP University · 2023–2027 · CGPA 8.45",
   school: "Computer Science, VIT-AP · Class of 2027",
   availability: "Open to full-time roles from 2027",
@@ -18,7 +18,6 @@ export const person = {
 
 export const nav = [
   { label: "Work", href: "/#work" },
-  { label: "Lab", href: "/lab" },
   { label: "Resume", href: "/resume" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
@@ -40,16 +39,16 @@ export const capabilities = [
   },
   {
     id: "ml", title: "Machine learning and deep learning",
-    summary: "Models chosen against a baseline and validated the way they will be used: time-series cross-validation, losses for rare classes, and metrics reported as they are.",
+    summary: "I compare models with simple baselines, test forecasts on later time periods, and track precision and recall for rare events.",
     tools: ["scikit-learn", "PyTorch", "TensorFlow", "Pandas", "NumPy", "Librosa", "ARIMA", "LSTM"],
   },
   {
     id: "backend", title: "Backend and production engineering",
-    summary: "APIs, data models and pipelines built to hold up in use: typed validation, tests in CI, containers and cloud deployment.",
+    summary: "I build APIs around the models, validate incoming data and run tests in CI before deployment.",
     tools: ["FastAPI", "Flask", "PostgreSQL", "SQLite", "MQTT", "Docker", "GitHub Actions", "AWS"],
   },
   {
-    id: "interface", title: "Interfaces that make models legible",
+    id: "interface", title: "Interfaces for model outputs",
     summary: "Front ends that turn a model's output into something a person can read and question: dashboards, 3D semantic search and this site.",
     tools: ["Next.js", "TypeScript", "React", "three.js", "Streamlit", "Tailwind"],
   },

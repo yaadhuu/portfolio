@@ -116,7 +116,7 @@ export default function Horizon() {
     };
   }, []);
 
-  const heading = "Four areas I work across.".split(" ");
+  const heading = "Engineering practice".split(" ");
 
   return (
     <section ref={sectionRef} className="horizon" aria-label="How I work">

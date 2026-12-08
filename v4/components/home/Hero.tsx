@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Play from "@/components/home/Play";
 import { person, nav } from "@/lib/site";
 
 // One span per letter: each rises in on load and flips style on hover. Spaces stay plain.
@@ -41,7 +42,8 @@ export default function Hero() {
 
   return (
     <header data-theme="#ffffff #111111 #c2410c" data-e={scrolled} className="hero relative z-10 flex h-svh min-h-[600px] flex-col px-[2.5vw] pb-[3vh] pt-5">
-      <nav aria-label="Primary" className="fade-in flex justify-end text-[12px] uppercase tracking-[0.08em]">
+      <nav aria-label="Primary" className="fade-in flex items-center justify-between text-[12px] uppercase tracking-[0.08em]">
+        <Play />
         <ul className="flex gap-1">
           {nav.map((n) => (
             <li key={n.href}>

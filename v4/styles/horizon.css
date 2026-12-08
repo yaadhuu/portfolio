@@ -1,5 +1,5 @@
 /* Horizon scroll scene. --p (0..1) is set from JS; text reveals are pure CSS off it. */
-.horizon { --p: 0; position: relative; height: 400svh; margin-top: -100svh; pointer-events: none; }
+.horizon { --p: 0; position: relative; height: 250svh; margin-top: 0; pointer-events: none; }
 .horizon-stage { position: sticky; top: 0; height: 100svh; overflow: clip; pointer-events: none; }
 .horizon-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .horizon-copy {
